@@ -14,7 +14,7 @@
                         <!-- if statement adds:  selected="selected"  to the book that matches bookid, so that that book is selected and shown in the dropdown -->
                         <option value="{{driver[0]}}" {% if driver[0] == selected_driver %}selected="selected"{% endif %}>{{driver[1] + " " + driver[2]}}</option>
                     {% endfor %}
-                    <input class="btn btn-dark pull-right" type="submit" value="Show All"/>
+                    <input class="btn btn-dark pull-right" type="submit" value="Show All Runs"/>
                 </select>
             </div>
             
@@ -31,7 +31,7 @@
                 <thead class="table-dark">
                         <tr>
                             {% for driver_item in updated_run_list %}
-                                {% if driver_item[0] == driver_id and loop.first%}
+                                {% if (driver_item[0] == driver_id or driver_item[0]|string == driver_id) and loop.first %}
                                         <th class="table-info lead " colspan="1">Driver ID: <b>{{driver_item[0]}}</b></th>
                                         <th  class="table-info lead" colspan="2">Driver: <b>{{driver_item[1] + " " + driver_item[2]}}</b></th>
                                         <th  class="table-info lead" colspan="2">Car Model: <b>{{driver_item[3]}}</b></th>
@@ -52,7 +52,7 @@
                     </thead>                    
                             {% for driver in updated_run_list %}
                                 <tr>  
-                                    <td>{{driver[0]}}</td> 
+                                    <td>{{driver[0]}}</td>
                                     <td>{{driver[5]}}</td>  
                                     <td>{{driver[6]}}</td>  
                                     <td>{{driver[8]}}</td>

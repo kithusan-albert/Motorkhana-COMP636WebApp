@@ -15,8 +15,6 @@ app.config["TEMPLATES_AUTO_RELOAD"] = True
 dbconn = None
 connection = None
 
-sorted_driver_result_data = {}  # Define a global variable to store driver data to access in graph route
-
 def getCursor():
     global dbconn
     global connection
@@ -26,7 +24,7 @@ def getCursor():
     dbconn = connection.cursor()
     return dbconn
 
-def calculateRunTotal(runsList):
+def calculateRunTotal(runsList): # Caculate Run Total for each run of runsList, Including penalty.
         updated_run_list = [] 
             
         for run in runsList:
@@ -35,7 +33,7 @@ def calculateRunTotal(runsList):
             wd_penalty = run[10]
             run_total_time = 0
 
-            if time is None: # Time None type handling
+            if time is None: 
                 time = 0
             else:
                 time = time
@@ -57,7 +55,7 @@ def calculateRunTotal(runsList):
 def driverDataProcess(updatedResultList):
         drivers_competition_data = {} # Initializing and updating the runs arrcording to driver ID
 
-        for item in updatedResultList:# Geting data from the updatedResultList
+        for item in updatedResultList:# Data from updatedResultList with Run Total
             driver_id = item[0]
             full_name = f"{item[1]} {item[2]}"
             car = item[3]
@@ -65,15 +63,16 @@ def driverDataProcess(updatedResultList):
             date_of_birth = item[11]
             time = item[12]
 
-            if driver_id not in drivers_competition_data:
+            if driver_id not in drivers_competition_data: # Populating drivers_competition_data with driver data
                 if date_of_birth is not None:
                    drivers_competition_data[driver_id] = {'full_name': full_name + " " + "(J)", 'car': car  }
                 else:
                     drivers_competition_data[driver_id] = {'full_name': full_name, 'car': car}
-
-            if course not in drivers_competition_data[driver_id] or time < drivers_competition_data[driver_id][course] and time != 0:
+            
+            # Populating drivers_competition_data with individual course data and time
+            if course not in drivers_competition_data[driver_id] or time < drivers_competition_data[driver_id][course] and time != 0: # Handling case "best run per course"
                 drivers_competition_data[driver_id][course] = time
-            elif drivers_competition_data[driver_id][course] == 0 and time == 0:
+            elif drivers_competition_data[driver_id][course] == 0 and time == 0: # Handling "dnf" case
                 drivers_competition_data[driver_id][course] = 'dnf'
             elif time != 0:
                 drivers_competition_data[driver_id][course] = time
@@ -85,22 +84,23 @@ def calculateResultData(driverCompetitionData):
             total_time = 0
             count = 0
 
-            for item in ['A', 'B', 'C', 'D', 'E', 'F']:
-                if driver_data.get(item) != 'dnf':
+            for item in ['A', 'B', 'C', 'D', 'E', 'F']: # Caculating total time of all courses attempted for each driver
+                if driver_data.get(item) != 'dnf': # Handling "NQ" case
                     total_time += float(driver_data[item])
                     count += 1
                 else:
                     driver_data['overall_result'] = 'NQ'
                     break
             else:
-                if count < 6:
-                    driver_data['overall_result'] = 'NQ'
+                if count < 6: # Handling "NQ" case
+                    driver_data['overall_result'] = 'NQ'   # New value overall_result containing total time or 'NQ'
                 else:
                     driver_data['overall_result'] = total_time
-
+        
+        # Sort dict by overall_result with "NQ" at the bottom of sorted
         sortedDriverCompetitionData = sorted(driverCompetitionData.items(), key=lambda item: float('inf') if item[1]['overall_result'] == 'NQ' else item[1]['overall_result'])
         
-        #print(sortedDriverCompetitionData)
+        # Assign award value for top 5 drivers from sorted dict
         for driver in range(len(sortedDriverCompetitionData)):
             if driver < 1:
                 sortedDriverCompetitionData[driver][1]['award'] = "✪ Cup"
@@ -121,8 +121,25 @@ def listdrivers():
                         INNER JOIN car c ON d.car = c.car_num 
                         ORDER BY d.surname, d.first_name;""")
     driverList = connection.fetchall()
-    print(driverList)
+
+    #print(driverList)
     return render_template("driverlist.html", driver_list = driverList)    
+
+@app.route("/driverruns", methods=["GET"])
+def driverruns():
+    driver_id = request.args.get('driver_id')
+    connection = getCursor()
+    sql = """SELECT d.driver_id, d.first_name, d.surname, c.model, c.drive_class, r.run_num, s.name, r.crs_id, r.seconds, r.cones, r.wd 
+                FROM driver d INNER JOIN run r ON d.driver_id = r.dr_id 
+                INNER JOIN car c ON c.car_num = d.car 
+                INNER JOIN course s ON r.crs_id = s.course_id WHERE d.driver_id = %s;"""
+    parameters = (driver_id,)
+    connection.execute(sql,parameters)
+    runsList = connection.fetchall()   
+    updatedRunList = calculateRunTotal(runsList)
+
+    #print(updatedRunList)    
+    return render_template("runlist.html", driver_id = driver_id, updated_run_list = updatedRunList )    
 
 @app.route("/listcourses")
 def listcourses():
@@ -134,7 +151,6 @@ def listcourses():
 
 @app.route("/listruns", methods=['POST','GET']) #Need to allow GET method too for times when the page first loads from the link, otherwise get an error
 def listruns():
-
     driver = request.form.get('driver')
     #if driverid can be converted to an integer, convert to integer, otherwise set to None.
     try:
@@ -165,9 +181,11 @@ def listruns():
     connection.execute(sql)
     driverList = connection.fetchall()
 
+    #caculate run totals with runsList
     updatedRunList = calculateRunTotal(runsList)
-    return render_template("runlist.html", updated_run_list = updatedRunList, driver_list = driverList, driver_id=driver)      #bookid is used to make sure the selected book is shown in the dropdown when the page reloads
 
+    #print(updatedRunList)
+    return render_template("runlist.html", updated_run_list = updatedRunList, driver_list = driverList, driver_id=driver)
 
 @app.route("/listresults")
 def listresults():
@@ -178,9 +196,12 @@ def listresults():
                 INNER JOIN course s ON r.crs_id = s.course_id""")
     resultList = connection.fetchall()
 
-    updatedResultList = calculateRunTotal(resultList)
-    driverCompetitionData = driverDataProcess(updatedResultList)
-    sortedDriverCompetitionData = calculateResultData(driverCompetitionData) 
+    #Caculate run with resultList
+    updatedResultList = calculateRunTotal(resultList) # Caculate Run total for each run
+    driverCompetitionData = driverDataProcess(updatedResultList) # Compare course runs and assign best of tthe 2 run for individials drivers
+    sortedDriverCompetitionData = calculateResultData(driverCompetitionData) # Caculate overall result and and assign prize variable
+
+    #print(sortedDriverCompetitionData)
     return render_template("resultlist.html",driver_competition_data = sortedDriverCompetitionData )
   
 
@@ -195,18 +216,16 @@ def showgraph():
     
     updatedResultList = calculateRunTotal(resultList)
     driverCompetitionData = driverDataProcess(updatedResultList)
-    sortedDriverCompetitionDatas = calculateResultData(driverCompetitionData) 
+    sortedDriverCompetitionData = calculateResultData(driverCompetitionData) 
 
-    topDriverList = {} 
-    for driver_id, driver_data in sortedDriverCompetitionDatas:
+    topDriverList = {} # Initialize new dict with top 5 drivers from sortedDriverCompetitionDatas
+    for driver_id, driver_data in sortedDriverCompetitionData:
             if len(topDriverList) < 5:
                 topDriverList[driver_id] = {'full_name': driver_data['full_name'],'overall_result': driver_data['overall_result']}
-    
-    print(topDriverList)     
-
+    #print(topDriverList)
     return render_template("top5graph.html", top_driver_list = topDriverList)
     
-@app.route("/admin/driversearch")
+@app.route("/admin")
 def driversearch():
     connection = getCursor()
     connection.execute("SELECT * FROM course;")

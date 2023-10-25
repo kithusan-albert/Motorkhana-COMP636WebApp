@@ -11,7 +11,7 @@
     <thead class="table-dark">
     <tr>
         <th scope="col">Driver ID</th>
-        <th scope="col">First Name</th>
+        <th scope="col">Driver Name</th>
         <th scope="col">Surname</th>
         <th scope="col">DOB</th>
         <th scope="col">Age</th>
@@ -21,26 +21,34 @@
         <th scope="col">Drive Class</th>
     </tr>
 </thead>
-    
-    {% for drivers in driver_list %}
-            <tr>
-                {% for entry in drivers %}
-
-                    {% if loop.index0 == 1 %}
-                        <td><a href="driverdetails?driverID={{entry}}">{{entry}}</a></td>
+        {% for drivers in driver_list %}
+        <tr>
+            {% for entry in drivers %}
+                {% if loop.index0 == 0 %}
+                    {% if drivers[4] is not none and drivers[4] <= 19 %}
+                        <td class="table-warning">{{entry}}</td>
                     {% else %}
-                        {% if drivers[4] is not none and drivers[4] <= 19 %}
-                            <td class="table-warning">{{entry}}</td>
-                        {% else %}
-                            <td>{{entry}}</td>
-                        {% endif %}
+                        <td>{{entry}}</td>
+                    {% endif %}
+                {% elif loop.index == 2 %}
+                    {% if drivers[4] is not none and drivers[4] <= 19 %}
+                        <td class="table-warning"><a href="driverruns?driver_id={{drivers[0]}}">{{drivers[1]}}</a></td>
+                    {% else %}
+                        <td><a href="driverruns?driver_id={{drivers[0]}}">{{drivers[1]}}</a></td>
+                    {% endif %}
+                {% else %}
+                    {% if drivers[4] is not none and drivers[4] <= 19 %}
+                        <td class="table-warning">{{entry}}</td>
+                    {% else %}
+                        <td>{{entry}}</td>
+                    {% endif %}
+                {% endif %}
+            {% endfor %}
+        </tr>
+        {% endfor %}
 
-                    {% endif %}                    
-                    
-                {% endfor %}
-            </tr>
-    {% endfor %}
-</table>
-</div>
+
+    </table>
+    </div>
 {% endblock %}
 

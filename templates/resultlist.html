@@ -17,13 +17,13 @@
         <th scope="col">D</th>
         <th scope="col">E</th>
         <th scope="col">F</th>
-        <th scope="col">Overall Result</th>
+        <th scope="col" class="text-center" >Overall Result</th>
         <th scope="col">Award</th>
     </tr>
 </thead>
         {% for driver_id, driver_item in driver_competition_data %}
         <tr>
-            <td>{{ driver_id }}</td>
+            <td><a href="driverruns?driver_id={{driver_id}}">{{ driver_id }}</a></td>
             <td>{{ driver_item['full_name'] }}</td>
             <td>{{ driver_item['car'] }}</td>
             <td>{{ driver_item['A'] }}</td>
@@ -33,11 +33,15 @@
             <td>{{ driver_item['E'] }}</td>
             <td>{{ driver_item['F'] }}</td>
             {% if driver_item['overall_result'] != 'NQ' %}
-                <td>{{ '{:.2f}'.format(driver_item['overall_result']) }}</td>
+                <td class="text-center">{{ '{:.2f}'.format(driver_item['overall_result']) }}</td>
             {% else %}
-                <td>{{ driver_item['overall_result'] }}</td>
+                <td class="text-center">{{ driver_item['overall_result'] }}</td>
             {% endif %}
-            <td>{{ driver_item['award'] }}</td>
+            {% if driver_item['award'] == '✪ Cup' %}
+                <td class="table-warning">{{ driver_item['award'] }}</td>
+            {% else %}
+                <td >{{ driver_item['award'] }}</td>
+            {% endif %}
         </tr>
         {% endfor %}
 
