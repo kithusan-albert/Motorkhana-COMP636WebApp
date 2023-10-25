@@ -3,10 +3,44 @@
 <!-- driver_list is the variable passed in containing the list of drivers -->
 <!-- Add code to display a list of drivers -->
 
-<h2>Driver List</h2>
+<h2 class="text-center container-fluid">Driver List</h2>
 
-<p>For the Milestone submission, this page just needs to display this text successfully in your browser.</p>
+<div class="row justify-content-center">
+<table style="width:80%" class="table table-bordered table-striped table-responsive caption-top">
+    <caption class="text-center container-fluid">Junior drivers are highlighted in yellow</caption>
+    <thead class="table-dark">
+    <tr>
+        <th scope="col">Driver ID</th>
+        <th scope="col">First Name</th>
+        <th scope="col">Surname</th>
+        <th scope="col">DOB</th>
+        <th scope="col">Age</th>
+        <th scope="col">Caregiver</th>
+        <th scope="col">Car</th>
+        <th scope="col">Model</th>
+        <th scope="col">Drive Class</th>
+    </tr>
+</thead>
+    
+    {% for drivers in driver_list %}
+            <tr>
+                {% for entry in drivers %}
 
-<p>Add the driver list here for your final submission.</p>
+                    {% if loop.index0 == 1 %}
+                        <td><a href="driverdetails?driverID={{entry}}">{{entry}}</a></td>
+                    {% else %}
+                        {% if drivers[4] is not none and drivers[4] <= 19 %}
+                            <td class="table-warning">{{entry}}</td>
+                        {% else %}
+                            <td>{{entry}}</td>
+                        {% endif %}
 
+                    {% endif %}                    
+                    
+                {% endfor %}
+            </tr>
+    {% endfor %}
+</table>
+</div>
 {% endblock %}
+

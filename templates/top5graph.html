@@ -1,34 +1,44 @@
-
+{% extends "base.html" %}
+{% block content %}
 <!DOCTYPE html>
 <html>
     <!-- access Plotly content delivery network (CDN) charting library -->
     <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
 
 <body>
-    <h1>heading</h1>
-    <div id="myHBarPlot" style="width:100%; max-width:320px;"></div>
+    
+    <h2 class="text-center container-fluid">Graph Details</h2>
+    <div class="row justify-content-center">
+    <div id="myHBarPlot" style="width:100%; max-width:50%;"></div>
+    
+    
 
-    <script>
-        // Note SPACE after each fruit name so gap before horizontal bars
-        const priceList = [7.25,8.50,3.45];
-        const fruitList = ['apple ','mango ','banana '];
-        // REPLACE constants above with passed in variables.
-        // Use the '|safe' Jinja filter to mark them as safe (prevents your data being html-escaped). eg,
-        // var myList = {{ list_from_py | safe }}
+    <script>      
+        var time = [];
+        var driver = [];
+    
+        {% for driver_id, driver_item in top_driver_list.items() %}
+            driver.push ("{{ driver_item['full_name'] }}");
+            time.push(parseFloat({{ driver_item['overall_result'] }}).toFixed(2));
+        {% endfor %}
+    
+           // Define graph data
+        const data = [{ x: time,  y: driver, text: time.map(String), textposition: 'auto', type:"bar", orientation:"h", 
+                        marker: { color: 'rgb(158,202,225)', opacity: 0.6, line: { color: 'rgb(8,48,107)',width: 1.5}
+                    }}];
 
-        // Define graph data
-        const data = [{ x: priceList,  y: fruitList,  type:"bar", orientation:"h", marker: {color:"pink"} }];
-
-        // Define graph layout. Excluded a y-axis title as fruit names are self-explanatory.
+        // Define graph layout. Excluded a y-axis title as fruit names are self-explanatory
         const layout = {  
-            xaxis: {range: [0, 15], title: "cost"}, 
-            title: "something"
+            xaxis: {range: [0, 500.00], title: "Overall Results Time (Seconds)"}, 
+            title: "Top 5 Competition Drivers",
+            margin: {l: 100}
         };
 
         // Display using Plotly
         Plotly.newPlot("myHBarPlot", data, layout);
 
     </script>
-
+    
 </body>
 </html>
+{% endblock %}
