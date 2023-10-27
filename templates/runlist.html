@@ -8,8 +8,8 @@
             
         <div class="col-sm-4 text-center container-fluid">
             <div class="input-group">
-                <select class="form-control input-sm"  name="driver" id="driver" onchange="this.form.submit()">    <!-- The onchange attribute is very simple Javascript to automatically submit the form when the selection changes -->
-                    <option class="text-center">&lt; Select a driver from here &gt;</option>
+                <select class="form-control" name="driver" id="driver" onchange="this.form.submit()">    <!-- The onchange attribute is very simple Javascript to automatically submit the form when the selection changes -->
+                   <option value="" selected disabled hidden >Select a driver from here</option>
                     {% for driver in driver_list %}
                         <!-- if statement adds:  selected="selected"  to the book that matches bookid, so that that book is selected and shown in the dropdown -->
                         <option value="{{driver[0]}}" {% if driver[0] == selected_driver %}selected="selected"{% endif %}>{{driver[1] + " " + driver[2]}}</option>

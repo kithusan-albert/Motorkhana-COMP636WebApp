@@ -8,7 +8,7 @@
         
         <!-- Jumbotron -->
         <div class="p-3 text-center bg-light">
-          <h1 class="display-3 mb-3">Bankside Rakaia Motorkhana Mavens</h1>
+          <h1 class="display-3 mb-3"><a class="nav-item nav-link navbar-brand" href="{{ url_for('home') }}">Bankside Rakaia Motorkhana Mavens</a></h1>
           <h4 class="mb-0">Competition event</h4>
         </div>
         <!-- Jumbotron -->
@@ -28,7 +28,7 @@
                     <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('listruns') }}">List Runs</a>
                     <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('listresults') }}">Overall Results</a>
                     <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('showgraph') }}">Graph</a>
-                    <ul><a class="nav-item nav-link navbar-brand m*-auto link-secondary" href="{{ url_for('listdrivers') }}"><u>Admin</u></a></ul>
+                    <ul><a class="nav-item nav-link navbar-brand m*-auto link-secondary" href="{{ url_for('adminpage') }}"><u>Admin</u></a></ul>
                 </div>
               </div>
               

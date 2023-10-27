@@ -1,0 +1,37 @@
+{% extends "baseadmin.html" %}
+{% block content %}
+<body>
+    <div class="d-flex justify-content-center" style="width:100%;">       
+        <div class="mx-auto" style="width:30%;">
+            <div class="justify-content-center">    
+                {% if show_sucess_modal %}
+                <div class="alert alert-success" role="alert">
+                    <strong>Junior driver added!</strong> You can leave this page or 
+                    <a href="{{ url_for('adminadddrivers') }}">click here to add another driver.</a>
+                </div>
+                {% endif %}
+
+                <label for="title"><h6>Additional Driver Details: </h6></label><br>
+
+                    <form class="row" action="{{url_for('adminadddriveradditional')}}" method="post">
+                        <div class="form-group">
+                        <label for="caregiver">Caregiver required for the junior driver</label><br><br>
+                        <select class="form-select" name="caregiver_id" id="caregiver_id" required >
+                            <option value="" selected disabled hidden >Select a caregiver</option>
+                            {% for driver_id, item in caregiver_list.items() %}
+                                <option value="{{ driver_id }}">ID: {{ driver_id }} - {{ item['first_name'] }} {{ item['last_name'] }} </option>
+                        {% endfor %}
+                        </select>
+                        </div>
+                        
+                        <br> <br> <br> <br>
+                        <input class="btn btn-primary" type="submit" value="Submit">
+            
+                    </form>
+            </div>
+        </div>
+    </div>
+   
+    
+</body>
+{% endblock %}

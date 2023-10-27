@@ -3,6 +3,9 @@ from flask import render_template
 from flask import request
 from flask import redirect
 from flask import url_for
+from datetime import datetime
+from flask import session, redirect, url_for
+
 import re
 from datetime import datetime
 import mysql.connector
@@ -10,6 +13,7 @@ from mysql.connector import FieldType
 import connect
 
 app = Flask(__name__)
+app.secret_key = 'temp_key'
 app.config["TEMPLATES_AUTO_RELOAD"] = True
     
 dbconn = None
@@ -224,10 +228,131 @@ def showgraph():
                 topDriverList[driver_id] = {'full_name': driver_data['full_name'],'overall_result': driver_data['overall_result']}
     #print(topDriverList)
     return render_template("top5graph.html", top_driver_list = topDriverList)
-    
+
+
+
 @app.route("/admin")
-def driversearch():
+def adminpage():    
+    return render_template("baseadmin.html")
+
+@app.route("/admin/juniorlist")
+def adminjuniorlist():
+    return render_template("baseadmin.html")
+
+@app.route("/admin/driversearch")
+def admindriversearch():
+    return render_template("baseadmin.html")
+
+@app.route("/admin/editruns")
+def admineditruns():
+    return render_template("baseadmin.html")
+
+def calculate_age(dob): # Calculate age from todays date and assign date value in format YYYY-MM-DD
+    if dob is None: # if no date is selected for driver then date age is None
+        return None
+
+    try:
+        today = datetime.today()
+        birth_date = datetime.strptime(dob, '%Y-%m-%d')
+        age = today.year - birth_date.year - ((today.month, today.day) < (birth_date.month, birth_date.day))
+        return age
+    except ValueError: # Error handling for wrong format date, The input field can take computer date format as defaults ect
+        return None
+
+def get_car(): # Fetch all available car and details, Output dict with details 
     connection = getCursor()
-    connection.execute("SELECT * FROM course;")
-    resultList = connection.fetchall()
-    return render_template("resultlist.html", result_list = resultList)
+    connection.execute("""SELECT DISTINCT c.car_num, c.model, c.drive_class FROM driver d INNER JOIN run r ON d.driver_id = r.dr_id 
+            INNER JOIN car c ON c.car_num = d.car 
+            INNER JOIN course s ON r.crs_id = s.course_id""")
+    carList = connection.fetchall()
+
+    carDict = {}
+    for item in carList:
+        carDict[item[0]] = {'model': item[1], 'class': item[2]}                
+    return carDict
+
+def get_caregiver(): # Fetch all available caregivers and details. Output dict with details 
+    connection = getCursor()
+    connection.execute("""SELECT DISTINCT driver_id, first_name, surname FROM driver WHERE caregiver IS NULL;""")
+    caregiverList = connection.fetchall()
+
+    caregiverDict = {}
+    for item in caregiverList:
+        caregiverDict[item[0]] = {'first_name': item[1], 'last_name': item[2]}                
+    return caregiverDict
+
+def get_new_driverid(): # Generate new driver_id 
+        connection = getCursor()
+        last_driver_id = connection.execute("""SELECT driver_ID FROM driver ORDER BY driver_ID DESC LIMIT 1""")
+        last_driver_id = connection.fetchall()
+        new_driver_id = last_driver_id[0][0] + 1    
+        return new_driver_id
+
+def add_empty_runs(driver_id): # Create 12 empty runs for given driver ID
+    courseList = ['A', 'B', 'C', 'D', 'E', 'F']
+    runList = [1,2]
+
+    for course in courseList:
+        for run in runList:
+            connection = getCursor() 
+            sql = "INSERT INTO run (dr_id ,crs_id, run_num, seconds, cones, wd) VALUES (%s, %s, %s, %s, %s, %s)"
+            newRuns = (driver_id, course, run, None, None, 0)
+            connection.execute(sql, newRuns)
+
+@app.route("/admin/adddrivers", methods=['POST','GET'])
+def adminadddrivers(): # Add new drivers
+
+    date_of_birth = None
+    age = None
+    caregiver = None
+    showSucessModal = False
+    
+    if request.method == 'POST': # Get data from form on adddrivers page
+        dob = request.form.get('DOB')
+        first_name = request.form.get('first_name')
+        surname = request.form.get('surname')
+        car_id = request.form.get('car_id')
+        age = calculate_age(dob)
+        driver_id = get_new_driverid()
+
+        # Mew list with int values and form values
+        newDriverList = (driver_id, first_name, surname, date_of_birth, age, caregiver, car_id, dob)
+        session['newDriverList'] = newDriverList # Pass list as session data for use in adddriveradditional route
+        
+        if age is not None and age < 25: # if driver age 25 or less , redirect to Add Driver Additional details.
+            return redirect(url_for('adminadddriveradditional'))
+        else:
+            connection = getCursor() # If driver is not junior then add the entry into database
+            sql = "INSERT INTO driver (driver_id, first_name, surname, date_of_birth, age, caregiver, car) VALUES (%s, %s, %s, %s, %s, %s, %s)"
+            newDriverDetails = (driver_id, first_name, surname, date_of_birth, age, caregiver, car_id)
+            connection.execute(sql, newDriverDetails)
+            showSucessModal = True
+            add_empty_runs(driver_id) # Add 12 empty runs for Driver ID
+
+            
+    return render_template("adddriver.html", car_list=get_car(), caregiver_list=get_caregiver(),show_sucess_modal = showSucessModal)
+
+@app.route("/admin/adddriveradditional", methods=['POST','GET'])
+def adminadddriveradditional():
+    
+    
+    newDriverList = session.get('newDriverList') # Get session data from previous route
+    caregiver_id = request.form.get('caregiver_id') # Assign values from and session data: newDriverList 
+    driver_id = newDriverList[0]
+    first_name = newDriverList[1]
+    surname = newDriverList[2]
+    dob = newDriverList[7]
+    age = calculate_age(dob)
+    car_id = newDriverList[6]
+
+    showSucessModal = None
+    
+    if request.method == 'POST':
+        newJuniorDriverList = (driver_id, first_name, surname, dob, age, caregiver_id, car_id)
+        connection = getCursor()             
+        sql = "INSERT INTO driver (driver_id, first_name, surname, date_of_birth, age, caregiver, car) VALUES (%s, %s, %s, %s, %s, %s, %s)"
+        connection.execute(sql, newJuniorDriverList)
+        showSucessModal = True
+        add_empty_runs(driver_id) # Add 12 empty runs for Driver ID
+
+    return render_template("adddriveradditional.html", caregiver_list=get_caregiver(), show_sucess_modal = showSucessModal)

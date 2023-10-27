@@ -25,19 +25,19 @@
         <tr>
             {% for entry in drivers %}
                 {% if loop.index0 == 0 %}
-                    {% if drivers[4] is not none and drivers[4] <= 19 %}
+                {% if drivers[4] is not none and drivers[4] >= 12 and drivers[4] <= 25 %}
                         <td class="table-warning">{{entry}}</td>
                     {% else %}
                         <td>{{entry}}</td>
                     {% endif %}
                 {% elif loop.index == 2 %}
-                    {% if drivers[4] is not none and drivers[4] <= 19 %}
+                {% if drivers[4] is not none and drivers[4] >= 12 and drivers[4] <= 25 %}
                         <td class="table-warning"><a href="driverruns?driver_id={{drivers[0]}}">{{drivers[1]}}</a></td>
                     {% else %}
                         <td><a href="driverruns?driver_id={{drivers[0]}}">{{drivers[1]}}</a></td>
                     {% endif %}
                 {% else %}
-                    {% if drivers[4] is not none and drivers[4] <= 19 %}
+                {% if drivers[4] is not none and drivers[4] >= 12 and drivers[4] <= 25 %}
                         <td class="table-warning">{{entry}}</td>
                     {% else %}
                         <td>{{entry}}</td>
