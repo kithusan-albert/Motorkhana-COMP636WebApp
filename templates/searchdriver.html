@@ -1,0 +1,59 @@
+{% extends "baseadmin.html" %}
+{% block content %}
+<body>
+   <div class="d-flex justify-content-center" style="width:100%;">
+      <div class="mx-auto" style="width:50%;">
+         <!-- Selected Run details -->
+         <form class="row" action="{{url_for('adminDriverSearch')}}" method="post">
+            <label for="title">
+               <h5 class="lead">Search Drivers:</h5>
+               <p> Search for drivers by their firsname, lastname or both.</p>
+            </label>
+            <!-- Driver searchbar -->
+            <div class="row pt-2">
+               <div class="col">
+                  <div class="input-group">
+                     <input type="search" class="form-control rounded input-lg" list="datalistOptions" id="driver_name"  name="driver_name"   placeholder="Search by name" aria-label="Search" aria-describedby="search-addon" />
+                     <!-- Driver suggestions and auto complete -->
+                     <datalist id="datalistOptions">
+                        {% for item in driver_list %}
+                        <option value="{{ item[1] }} {{ item[2] }}"></option>
+                        {% endfor %}
+                     </datalist>
+                     <button type="submit" class="btn btn-dark pull-right">Search</button>
+                  </div>
+               </div>
+            </div>
+      </div>
+      </form>
+   </div>
+   {% if show_drivers %}
+   <div class="row justify-content-center pt-5">
+      <table style="width:50%" class="table table-bordered table-striped table-responsive caption-top">
+         <thead class="table-dark">
+            <!-- if there is element in search_list, show table of matching drivers -->
+            {% if search_list %}
+            <tr>
+               <th scope="col">Driver ID</th>
+               <th scope="col">First Name</th>
+               <th scope="col">Surname</th>
+            </tr>
+         </thead>
+         <!-- display a list of matching drivers -->
+         {% for drivers in search_list %}
+         <tr>
+            <td><a href="{{ url_for('driverRuns', driver_id=drivers[0]) }}">{{drivers[0]}}</a></td>
+            <td>{{drivers[1]}}</td>
+            <td>{{drivers[2]}}</td>
+         </tr>
+         {% endfor %}
+         <!-- Show message for no drivers found-->
+         {% else %}
+         <td>No drivers found</td>
+         {% endif %}
+      </table>
+   </div>
+   {% endif %}
+   </div>
+</body>
+{% endblock %}

@@ -25,6 +25,7 @@
       <tr>
          {% for entry in drivers %}
          {% if loop.index0 == 0 %}
+         <!-- Highlight yellow if driver is junior (age 12 to 25)-->
          {% if drivers[4] is not none and drivers[4] >= 12 and drivers[4] <= 25 %}
          <td class="table-warning">{{entry}}</td>
          {% else %}

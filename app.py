@@ -239,23 +239,55 @@ def adminHome():
 def adminJuniorList():
     return render_template("baseadmin.html")
 
-@app.route("/admin/driversearch")
-def adminDriverSearch():
-    return render_template("baseadmin.html")
+@app.route("/admin/driversearch",  methods=['POST','GET'])
+def adminDriverSearch(): # Search drivers by first name, surname or partial text 
+
+    searchList = []
+    showDrivers = False
+
+    # Driver list for search suggestion
+    connection = getCursor()
+    connection.execute("""SELECT driver_id, first_name, surname
+                        FROM driver;""")
+    driverList = connection.fetchall()
+
+    
+    if request.method == 'POST': # Get and assign updated run details into database
+        driverFullName = request.form.get('driver_name')    
+        driverNames = driverFullName.split()
+
+        if len(driverNames) < 2: # Check if driverFullName split has given list with 2 element
+            first_name = driverNames[0]
+            surname = driverNames[0] # Assign surname as firstname value if no surname is provided
+        else:
+            first_name = driverNames[0]
+            surname = driverNames[1]
+
+        connection = getCursor()
+        sql = "SELECT driver_id, first_name, surname FROM driver WHERE first_name LIKE %s OR surname LIKE %s;"
+        connection.execute(sql, ('%' + first_name + '%', '%' + surname + '%'))
+        searchList  = connection.fetchall()
+        print(searchList)
+        showDrivers = True
+
+    return render_template("searchdriver.html",driver_list = driverList, search_list = searchList, show_drivers = showDrivers)
 
 @app.route("/admin/editrunoptions", methods=['POST','GET'])
 def adminEditRunOptions(): # Show list of run for drivers and course options to edit runs
-    driverRunList = [] 
-    courseRunList = []
-
+    
     driver = request.form.get('driver_id')
     courseId = request.form.get('course_id')
+    driverRunList = []
+    courseRunList = []
 
+
+    # Driver dropdown list data
     connection = getCursor()
     sql="""SELECT DISTINCT driver_id, first_name, surname FROM driver ORDER BY surname, first_name;"""
     connection.execute(sql)
     driverList = connection.fetchall()
 
+    # Course dropdown list data 
     sql="""SELECT distinct r.crs_id, s.name
                 FROM driver d INNER JOIN run r ON d.driver_id = r.dr_id 
                 INNER JOIN car c ON c.car_num = d.car 
@@ -263,32 +295,34 @@ def adminEditRunOptions(): # Show list of run for drivers and course options to 
     connection.execute(sql)
     courseList = connection.fetchall()
 
+    #  POST with option from dropdown lists
     if request.method == 'POST':
-        if driver is not None:
-            connection = getCursor()
-            sql = """SELECT d.driver_id, d.first_name, d.surname, r.run_num, s.name, r.crs_id, r.seconds, r.cones, r.wd 
-                    FROM driver d INNER JOIN run r ON d.driver_id = r.dr_id 
-                    INNER JOIN car c ON c.car_num = d.car 
-                    INNER JOIN course s ON r.crs_id = s.course_id
-                    WHERE d.driver_id = %s"""
-            connection.execute(sql, (driver,))
-            driverRunList = connection.fetchall()
+        
+        connection = getCursor()
+        sql = """SELECT d.driver_id, d.first_name, d.surname, r.run_num, s.name, r.crs_id, r.seconds, r.cones, r.wd 
+                FROM driver d INNER JOIN run r ON d.driver_id = r.dr_id 
+                INNER JOIN car c ON c.car_num = d.car 
+                INNER JOIN course s ON r.crs_id = s.course_id
+                WHERE d.driver_id = %s"""
+        connection.execute(sql, (driver,))
+        driverRunList = connection.fetchall()
 
-        if courseId is not None:
-            connection = getCursor()
-            sql = """SELECT d.driver_id, d.first_name, d.surname, r.run_num, s.name, r.crs_id, r.seconds, r.cones, r.wd 
-                    FROM driver d INNER JOIN run r ON d.driver_id = r.dr_id 
-                    INNER JOIN car c ON c.car_num = d.car 
-                    INNER JOIN course s ON r.crs_id = s.course_id
-                    WHERE r.crs_id = %s"""
-            connection.execute(sql, (courseId,))
-            courseRunList = connection.fetchall()
+        
+        connection = getCursor()
+        sql = """SELECT d.driver_id, d.first_name, d.surname, r.run_num, s.name, r.crs_id, r.seconds, r.cones, r.wd 
+                FROM driver d INNER JOIN run r ON d.driver_id = r.dr_id 
+                INNER JOIN car c ON c.car_num = d.car 
+                INNER JOIN course s ON r.crs_id = s.course_id
+                WHERE r.crs_id = %s"""
+        connection.execute(sql, (courseId,))
+        courseRunList = connection.fetchall()
 
         
     return render_template("editoption.html", driver_run_list = driverRunList, course_run_list = courseRunList, driver_list = driverList, course_list = courseList, driver_id=driver, course_id = courseId)
 
 @app.route("/admin/editrunoptions/edit", methods=['POST','GET'])
-def adminEditRuns(): #
+def adminEditRuns(): # Edit selected run from adminEditRunOptions, edit time, cone and wd values 
+
     showSucessModal = False
     driverId = session.get('driver_id')
     runNum = session.get('run_num')
