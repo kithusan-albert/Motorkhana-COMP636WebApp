@@ -1,0 +1,140 @@
+{% extends "baseadmin.html" %}
+{% block content %}
+
+<h2 class="text-center container-fluid">Edit Runs Options</h2><br>
+
+<div class="text-center container-fluid">
+    <!-- Run selection options -->
+    <form id="edit_run_form" name="edit_run_form" action="/admin/editrunoptions" method="post">
+        <div class="col-sm-8 text-center container-fluid">
+            <div class="container">
+                <div class="row ">
+                <div class="col"><h6>Select course from list below to show all course runs</h6></div> <br><br>
+                  <div class="col"><h6>Select driver from list below to show their runs</h6></div>
+                  <div class="w-100"></div>
+                  <!-- Drop down list of courses  -->
+                  <div class="col">
+                    <div class="input-group">
+                        <select class="form-control" name="course_id" id="course_id" onchange="this.form.submit()">
+                        <option value="" selected disabled hidden >Select a course from here</option>
+                            {% for course in course_list %}
+                                <option value="{{course[0]}}" {% if course[0] == selected_driver %}selected="selected"{% endif %}>{{course[1] + " " + "(" + course[0] + ")"}}</option>
+                            {% endfor %}
+                            <input class="btn btn-dark pull-right" type="submit" value="Clear Course"/>
+                        </select>
+                    </div>
+                </div>
+                 <!-- Drop down list of drivers -->
+                  <div class="col">
+                    <div class="input-group">
+                        <select class="form-control" name="driver_id" id="driver_id" onchange="this.form.submit()">
+                        <option value="" selected disabled hidden >Select a driver from here</option>
+                            {% for driver in driver_list %}
+                                <option value="{{driver[0]}}" {% if driver[0] == selected_driver %}selected="selected"{% endif %}>{{driver[1] + " " + driver[2]}}</option>
+                            {% endfor %}
+                            <input class="btn btn-dark pull-right" type="submit" value="Clear Driver"/>
+                        </select>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+                </div>
+
+        
+    </form>
+</div>
+
+<div class="row justify-content-center pt-5">
+    <table style="width:80%" class="table table-bordered table-striped table-responsive caption-top">
+        <thead class="table-dark">
+                <tr>
+                    <!-- Table header with driver details -->
+                    {% for driver_item in driver_run_list %}
+                        {% if (driver_item[0] == driver_id or driver_item[0]|string == driver_id) and loop.first %}
+                                <th class="table-info lead" colspan="1">Driver ID: <b>{{driver_item[0]}}</b></th>
+                                <th class="table-info lead" colspan="7">Driver: <b>{{driver_item[1] + " " + driver_item[2]}}</b></th></tr>
+                            {% endif %}
+                    {% endfor %}
+
+                        <!-- Table header with course details -->
+                        {% for course_item in course_run_list %}
+                        {% if (course_item[5] == course_id or course_item[5]|string == course_id) and loop.first %}
+                                <th class="table-primary lead" colspan="1">Course ID: <b>{{course_item[5]}}</b></th>
+                                <th  class="table-primary lead" colspan="7">Course Name: <b>{{course_item[4]}}</b></th></tr>
+                            {% endif %}
+                    {% endfor %}
+
+                    <!-- Subtable header names -->
+                    <th>Driver ID</th>
+                    <th>Run No</th>
+                    <th>Course Name</th>
+                    <th>Course ID</th>
+                    <th>Seconds</th>
+                    <th>Cones Hit</th>
+                    <th>Wrong Direction</th>
+                    <th>Options</th>
+                </tr>
+            </thead>           
+                <!-- Subtable run data  -->
+                {% for driver in driver_run_list %} 
+                    <tr>  
+                        <td>{{driver[0]}}</td>
+                        <td>{{driver[3]}}</td>  
+                        <td>{{driver[4]}}</td>
+                        <td>{{driver[5]}}</td>
+                        <td>{{driver[6]}}</td>
+                        <td>{{driver[7]}}</td>
+                        <td>{% if driver[8] == 0 %}
+                            No
+                        {% elif driver[8] == 1 %}
+                            Yes
+                        {% endif %}</td>
+                        <td>
+                            <!-- Send values of selected run to edit route via GET-->
+                            <!-- Run details as hidden input fields-->
+                            <form class="row" action="{{url_for('adminEditRuns')}}" method="GET">
+                                <input type="hidden" name="driver_id" value="{{ driver[0] }}">
+                                <input type="hidden" name="run_num" value="{{ driver[3] }}">
+                                <input type="hidden" name="crs_id" value="{{ driver[5] }}">
+                                <button class="btn btn-link" type="submit">Edit</button>
+                            </form>
+                            
+                            </td>
+                            
+                        
+                {% endfor %}
+                <!-- Course run table data  -->
+                {% for driver in course_run_list %} 
+                    <tr>
+                        <td>{{driver[0]}}</td>
+                        <td>{{driver[3]}}</td>  
+                        <td>{{driver[4]}}</td>
+                        <td>{{driver[5]}}</td>
+                        <td>{{driver[6]}}</td>
+                        <td>{{driver[7]}}</td>
+                        <td>{% if driver[8] == 0 %}
+                            No
+                        {% elif driver[8] == 1 %}
+                            Yes
+                        {% endif %}</td>
+
+                        
+                        <td>
+                           <!-- Send values of selected run to edit route via GET-->
+                            <!-- Run details as hidden input fields-->
+
+                           <form class="row" action="{{url_for('adminEditRuns')}}" method="GET">
+                            <input type="hidden" name="driver_id" value="{{ driver[0] }}">
+                                <input type="hidden" name="run_num" value="{{ driver[3] }}">
+                                <input type="hidden" name="crs_id" value="{{ driver[5] }}">
+                            <button class="btn btn-link" type="submit">Edit</button>
+                        </form>
+                        
+                        </form>
+                    </td>
+                        
+                {% endfor %}
+    </table>
+</div>
+{% endblock %}

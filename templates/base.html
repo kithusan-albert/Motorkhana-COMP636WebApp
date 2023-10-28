@@ -1,53 +1,47 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="utf-8" />
-        <title>{% block title %}{% endblock %}</title>
-        <!-- Bootstrap CSS link -->
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
-        
-        <!-- Jumbotron -->
-        <div class="p-3 text-center bg-light">
-          <h1 class="display-3 mb-3"><a class="nav-item nav-link navbar-brand" href="{{ url_for('home') }}">Bankside Rakaia Motorkhana Mavens</a></h1>
-          <h4 class="mb-0">Competition event</h4>
-        </div>
-        <!-- Jumbotron -->
-     </head>
-
-    <body>
-         <!-- Navbar -->
-          <nav class="navbar navbar-expand-lg navbar-light bg-light">
-            <div class="container-fluid">
-              <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
-                <span class="navbar-toggler-icon"></span>
-              </button>
-              <div class="collapse navbar-collapse w-100 justify-content-center  me-4" id="navbarNavAltMarkup">
-                <div class="navbar-nav me-0">
-                  <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('listdrivers') }}">List Drivers</a>
-                    <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('listcourses') }}">List Courses</a>
-                    <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('listruns') }}">List Runs</a>
-                    <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('listresults') }}">Overall Results</a>
-                    <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('showgraph') }}">Graph</a>
-                    <ul><a class="nav-item nav-link navbar-brand m*-auto link-secondary" href="{{ url_for('adminpage') }}"><u>Admin</u></a></ul>
-                </div>
-              </div>
-              
+   <head>
+      <meta charset="utf-8" />
+      <title>{% block title %}{% endblock %}</title>
+      <!-- Bootstrap CSS link -->
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+      <!-- Title Jumbotron -->
+      <div class="p-3 text-center bg-light">
+         <h1 class="display-3 mb-3"><a class="nav-item nav-link navbar-brand" href="{{ url_for('home') }}">Bankside Rakaia Motorkhana Mavens</a></h1>
+         <h4 class="mb-0">Competition event</h4>
+      </div>
+      <!-- Title Jumbotron -->
+   </head>
+   <body>
+      <!-- Navbar -->
+      <nav class="navbar navbar-expand-lg navbar-light bg-light">
+         <div class="container-fluid">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavAltMarkup" aria-controls="navbarNavAltMarkup" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse w-100 justify-content-center  me-4" id="navbarNavAltMarkup">
+               <div class="navbar-nav me-0">
+                  <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('listDrivers') }}">List Drivers</a>
+                  <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('listCourses') }}">List Courses</a>
+                  <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('listRuns') }}">List Runs</a>
+                  <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('listResults') }}">Overall Results</a>
+                  <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('showGraph') }}">Graph</a>
+                  <ul><a class="nav-item nav-link navbar-brand m*-auto link-secondary" href="{{ url_for('adminHome') }}"><u>Admin</u></a></ul>
+               </div>
             </div>
-          </nav>
-
-        <!-- Content -->     
-        <section class="content p-5">
-          <header>
+         </div>
+      </nav>
+      <!-- Content -->     
+      <section class="content p-5">
+         <header>
             {% block header %}{% endblock %}
-          </header>
-          {% for message in get_flashed_messages() %}
-            <div class="flash">{{ message }}</div>
-          {% endfor %}
-          {% block content %}{% endblock %}
-        </section>
-
-        <!-- Bootstrap's JavaScript bundle including Popper -->
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
-    </body>
-
+         </header>
+         {% for message in get_flashed_messages() %}
+         <div class="flash">{{ message }}</div>
+         {% endfor %}
+         {% block content %}{% endblock %}
+      </section>
+      <!-- Bootstrap's JavaScript bundle including Popper -->
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+   </body>
 </html>

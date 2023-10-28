@@ -1,0 +1,67 @@
+{% extends "baseadmin.html" %}
+{% block content %}
+<body>
+   <div class="d-flex justify-content-center" style="width:100%;">
+      <div class="mx-auto" style="width:50%;">
+         <!-- Sucess modal -->
+         {% if show_sucess_modal %}
+         <div class="alert alert-success" role="alert">
+            <strong>Run Edited!</strong> <a href="{{ url_for('adminEditRunOptions') }}">
+            <br>Click here to edit other runs</a>
+         </div>
+         {% endif %}
+         <!-- Selected Run details -->
+         <form class="row" action="{{url_for('adminEditRuns')}}" method="post">
+            {% for run_item in edit_run_list %}
+            <label for="title">
+               <h5 class="lead">Selected Run Details:</h5>
+               <b>ID:</b> {{run_item[0]}}  <br>
+               <b>Name:</b> {{run_item[1]}} {{run_item[2]}}  <br>
+               <b>Run ID:</b> {{run_item[3]}} <br>
+               <b>Course Name:</b> {{run_item[4]}} ({{run_item[5]}}) <br>
+               <b>Time (Seconds):</b> {{run_item[6]}} <br>
+               <b>Cones:</b> {{run_item[7]}} <br>
+               <b>Wrong Direction:</b> {% if run_item[8] == 0 %}
+               No
+               {% elif run_item[8] == 1 %}
+               Yes
+               {% endif %} </b>
+               <br>
+               </h6><br>
+               <h6>  Make changes to the corresponding fields, leave blank for no changes.</h6>
+            </label>
+            <!-- Time input field -->
+            <div class="row pt-2">
+               <div class="col">
+                  <div class="form-floating">
+                     <input class="form-control" type="number" id="run_time" min="0" name="run_time"">
+                     <label for="first_name">Current Time: {{run_item[6]}} </label><br>
+                  </div>
+               </div>
+               <!-- Cone input field -->
+               <div class="col">
+                  <div class="form-floating">
+                     <input class="form-control" type="number" id="cones_hit" name="cones_hit" min="0" max="25" placeholder="{{run_item[7]}}"">
+                     <label for="first_name"> Cones Hit</label><br>
+                  </div>
+               </div>
+               <!-- Wrong direction input field -->
+               <div class="col">
+                  <div class="form-floating">
+                     <select class="form-select" name="wd" id="wd">
+                        <option value="" selected disabled hidden>Yes / No</option>
+                        <option value="0" {% if run_item[8] == 0 %} selected {% endif %}>No</option>
+                        <option value="1" {% if run_item[8] == 1 %} selected {% endif %}>Yes</option>
+                     </select>
+                     <label for="Wrong Direction">Wrong Direction </label>
+                  </div>
+               </div>
+               {% endfor %}
+               <!-- Submit -->
+               <input class="btn btn-primary" type="submit" value="Update">
+            </div>
+         </form>
+      </div>
+   </div>
+</body>
+{% endblock %}

@@ -1,33 +1,29 @@
 {% extends "base.html" %}
 {% block content %}
-
 <h2 class="text-center container-fluid">Course List</h2>
-
-
-<!-- code to display list of courses-->
+<!-- Course title-->
 <div class="row justify-content-center">
-    
-    <table style="width:80%" class="table table-bordered table-striped table-responsive-sm caption-top ">
-        <caption class="text-center container-fluid">Current competition courses</caption>
-        <thead class="table-dark">
-        <tr>
+   <table style="width:80%" class="table table-bordered table-striped table-responsive-sm caption-top ">
+      <caption class="text-center container-fluid">Current competition courses</caption>
+      <thead class="table-dark">
+         <tr>
             <th class="text-center align-middle">Course</th>
             <th class="text-center align-middle">Name</th>
             <th class="text-center align-middle">Map diagram</th>
-        </tr>
-    </thead>
-
-        {% for course in course_list %}
-            <tr>
-                {% for entry in course %}
-                    {% if loop.index0 == 2 %}
-                        <td class="text-center align-middle "><img src="static/{{entry}}" width="300" height="300" /></td>
-                    {% else %}
-                        <td class="text-center align-middle h5">{{entry}}</td>
-                    {% endif %}
-                {% endfor %}
-            </tr>
-        {% endfor %}
-    </table>
+         </tr>
+      </thead>
+      <!-- display list of courses -->
+      {% for course in course_list %}
+      <tr>
+         {% for entry in course %}
+         {% if loop.index0 == 2 %}
+         <td class="text-center align-middle "><img src="static/{{entry}}" width="300" height="300" /></td>
+         {% else %}
+         <td class="text-center align-middle h5">{{entry}}</td>
+         {% endif %}
+         {% endfor %}
+      </tr>
+      {% endfor %}
+   </table>
 </div>
 {% endblock %}

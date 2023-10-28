@@ -1,54 +1,52 @@
 {% extends "base.html" %}
 {% block content %}
-<!-- driver_list is the variable passed in containing the list of drivers -->
-<!-- Add code to display a list of drivers -->
-
+<!-- Drivers list table-->
 <h2 class="text-center container-fluid">Driver List</h2>
-
 <div class="row justify-content-center">
-<table style="width:80%" class="table table-bordered table-striped table-responsive caption-top">
-    <caption class="text-center container-fluid">Junior drivers are highlighted in yellow</caption>
-    <thead class="table-dark">
-    <tr>
-        <th scope="col">Driver ID</th>
-        <th scope="col">Driver Name</th>
-        <th scope="col">Surname</th>
-        <th scope="col">DOB</th>
-        <th scope="col">Age</th>
-        <th scope="col">Caregiver</th>
-        <th scope="col">Car</th>
-        <th scope="col">Model</th>
-        <th scope="col">Drive Class</th>
-    </tr>
-</thead>
-        {% for drivers in driver_list %}
-        <tr>
-            {% for entry in drivers %}
-                {% if loop.index0 == 0 %}
-                {% if drivers[4] is not none and drivers[4] >= 12 and drivers[4] <= 25 %}
-                        <td class="table-warning">{{entry}}</td>
-                    {% else %}
-                        <td>{{entry}}</td>
-                    {% endif %}
-                {% elif loop.index == 2 %}
-                {% if drivers[4] is not none and drivers[4] >= 12 and drivers[4] <= 25 %}
-                        <td class="table-warning"><a href="driverruns?driver_id={{drivers[0]}}">{{drivers[1]}}</a></td>
-                    {% else %}
-                        <td><a href="driverruns?driver_id={{drivers[0]}}">{{drivers[1]}}</a></td>
-                    {% endif %}
-                {% else %}
-                {% if drivers[4] is not none and drivers[4] >= 12 and drivers[4] <= 25 %}
-                        <td class="table-warning">{{entry}}</td>
-                    {% else %}
-                        <td>{{entry}}</td>
-                    {% endif %}
-                {% endif %}
-            {% endfor %}
-        </tr>
-        {% endfor %}
+   <table style="width:80%" class="table table-bordered table-striped table-responsive caption-top">
+      <caption class="text-center container-fluid">Junior drivers are highlighted in yellow</caption>
+      <thead class="table-dark">
+         <tr>
+            <th scope="col">Driver ID</th>
+            <th scope="col">Driver Name</th>
+            <th scope="col">Surname</th>
+            <th scope="col">DOB</th>
+            <th scope="col">Age</th>
+            <th scope="col">Caregiver</th>
+            <th scope="col">Car</th>
+            <th scope="col">Model</th>
+            <th scope="col">Drive Class</th>
+         </tr>
+      </thead>
 
+    <!-- display a list of drivers -->
 
-    </table>
-    </div>
+      {% for drivers in driver_list %}
+      <tr>
+         {% for entry in drivers %}
+         {% if loop.index0 == 0 %}
+         {% if drivers[4] is not none and drivers[4] >= 12 and drivers[4] <= 25 %}
+         <td class="table-warning">{{entry}}</td>
+         {% else %}
+         <td>{{entry}}</td>
+         {% endif %}
+         {% elif loop.index == 2 %}
+         {% if drivers[4] is not none and drivers[4] >= 12 and drivers[4] <= 25 %}
+         <!-- Hyperlink driver ID into runs of driver-->
+         <td class="table-warning"><a href="driverruns?driver_id={{drivers[0]}}">{{drivers[1]}}</a></td>
+         {% else %}
+         <td><a href="driverruns?driver_id={{drivers[0]}}">{{drivers[1]}}</a></td>
+         {% endif %}
+         {% else %}
+         {% if drivers[4] is not none and drivers[4] >= 12 and drivers[4] <= 25 %}
+         <td class="table-warning">{{entry}}</td>
+         {% else %}
+         <td>{{entry}}</td>
+         {% endif %}
+         {% endif %}
+         {% endfor %}
+      </tr>
+      {% endfor %}
+   </table>
+</div>
 {% endblock %}
-

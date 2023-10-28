@@ -1,74 +1,67 @@
 {% extends "base.html" %}
 {% block content %}
-
 <h2 class="text-center container-fluid">Driver Run Details</h2>
-
 <div class="text-center container-fluid">
-    <form id="borrow_form" name="borrow_form" action="/listruns" method="post">
-            
-        <div class="col-sm-4 text-center container-fluid">
-            <div class="input-group">
-                <select class="form-control" name="driver" id="driver" onchange="this.form.submit()">    <!-- The onchange attribute is very simple Javascript to automatically submit the form when the selection changes -->
-                   <option value="" selected disabled hidden >Select a driver from here</option>
-                    {% for driver in driver_list %}
-                        <!-- if statement adds:  selected="selected"  to the book that matches bookid, so that that book is selected and shown in the dropdown -->
-                        <option value="{{driver[0]}}" {% if driver[0] == selected_driver %}selected="selected"{% endif %}>{{driver[1] + " " + driver[2]}}</option>
-                    {% endfor %}
-                    <input class="btn btn-dark pull-right" type="submit" value="Show All Runs"/>
-                </select>
-            </div>
-            
-            
-
-        </div>
-        
-    </form>
+   <form id="borrow_form" name="borrow_form" action="/listruns" method="post">
+      <div class="col-sm-4 text-center container-fluid">
+         <div class="input-group">
+            <select class="form-control" name="driver" id="driver" onchange="this.form.submit()">
+               <option value="" selected disabled hidden >Select a driver from here</option>
+               {% for driver in driver_list %}
+               <option value="{{driver[0]}}" {% if driver[0] == selected_driver %}selected="selected"{% endif %}>{{driver[1] + " " + driver[2]}}</option>
+               {% endfor %}
+               <input class="btn btn-dark pull-right" type="submit" value="Show All Runs"/>
+            </select>
+         </div>
+      </div>
+   </form>
 </div>
-
 <div class="row justify-content-center">
-        <table style="width:80%" class="table table-bordered table-striped table-responsive caption-top">
-            <caption class="text-center container-fluid">Current competition courses run details</caption>
-                <thead class="table-dark">
-                        <tr>
-                            {% for driver_item in updated_run_list %}
-                                {% if (driver_item[0] == driver_id or driver_item[0]|string == driver_id) and loop.first %}
-                                        <th class="table-info lead " colspan="1">Driver ID: <b>{{driver_item[0]}}</b></th>
-                                        <th  class="table-info lead" colspan="2">Driver: <b>{{driver_item[1] + " " + driver_item[2]}}</b></th>
-                                        <th  class="table-info lead" colspan="2">Car Model: <b>{{driver_item[3]}}</b></th>
-                                        <th class="table-info lead" colspan="2">Class: <b>{{driver_item[4]}}</b> </th></tr>
-                                    {% endif %}
-                            {% endfor %}
-                            
-                            <th>ID</th>
-                            <th>Run No</th>
-                            <th>Course Name</th>
-                            <th>Seconds</th>
-                            <th>Cones Hit</th>
-                            <th>Wrong Direction</th>                            
-                            <th>Run Total</th>
-                            
-                        </tr>
-
-                    </thead>                    
-                            {% for driver in updated_run_list %}
-                                <tr>  
-                                    <td>{{driver[0]}}</td>
-                                    <td>{{driver[5]}}</td>  
-                                    <td>{{driver[6]}}</td>  
-                                    <td>{{driver[8]}}</td>
-                                    <td>{% if driver[9] == None %}
-                                        No
-                                    {% elif driver[9] != None %}
-                                        {{driver[9]}}
-                                    {% endif %}</td>         
-                                    <td>{% if driver[10] == 0 %}
-                                            No
-                                        {% elif driver[10] == 1 %}
-                                            Yes
-                                        {% endif %}</td>
-                                    <td>{{driver[11]}}</td>
-                                </tr> 
-                            {% endfor %}
-            </table>
+   <table style="width:80%" class="table table-bordered table-striped table-responsive caption-top">
+      <caption class="text-center container-fluid">Current competition courses run details</caption>
+      <thead class="table-dark">
+         <tr>
+            <!-- Display runlist for drivers -->
+            {% for driver_item in updated_run_list %}
+            {% if (driver_item[0] == driver_id or driver_item[0]|string == driver_id) and loop.first %}
+            <th class="table-info lead " colspan="1">Driver ID: <b>{{driver_item[0]}}</b></th>
+            <th  class="table-info lead" colspan="2">Driver: <b>{{driver_item[1] + " " + driver_item[2]}}</b></th>
+            <th  class="table-info lead" colspan="2">Car Model: <b>{{driver_item[3]}}</b></th>
+            <th class="table-info lead" colspan="2">Class: <b>{{driver_item[4]}}</b> </th>
+         </tr>
+         {% endif %}
+         {% endfor %}
+         <th>ID</th>
+         <th>Run No</th>
+         <th>Course Name</th>
+         <th>Seconds</th>
+         <th>Cones Hit</th>
+         <th>Wrong Direction</th>
+         <th>Run Total</th>
+         </tr>
+      </thead>
+      <!-- Display runlist for drivers -->
+      {% for driver in updated_run_list %}
+      <tr>
+         <td>{{driver[0]}}</td>
+         <td>{{driver[5]}}</td>
+         <td>{{driver[6]}}</td>
+         <td>{{driver[8]}}</td>
+         <td>{% if driver[9] == None %}
+            No
+            {% elif driver[9] != None %}
+            {{driver[9]}}
+            {% endif %}
+         </td>
+         <td>{% if driver[10] == 0 %}
+            No
+            {% elif driver[10] == 1 %}
+            Yes
+            {% endif %}
+         </td>
+         <td>{{driver[11]}}</td>
+      </tr>
+      {% endfor %}
+   </table>
 </div>
 {% endblock %}

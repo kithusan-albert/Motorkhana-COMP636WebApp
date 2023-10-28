@@ -2,45 +2,40 @@
 {% block content %}
 <!DOCTYPE html>
 <html>
-    <!-- access Plotly content delivery network (CDN) charting library -->
-    <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
-
-<body>
-    
-    <h2 class="text-center container-fluid">Top 5 Drivers Overall Competition Time</h2>
-    <div class="row justify-content-center">
-    <div id="myHBarPlot" style="width:100%; max-width:50%;"></div>
-    
-    
-
-    <script>      
-        var time = [];
-        var driver = [];
-    
-        {% for driver_id, driver_item in top_driver_list.items() %}
-            driver.push ("{{ driver_item['full_name'] }}");
-            time.push(parseFloat({{ driver_item['overall_result'] }}).toFixed(2));
-        {% endfor %}
-    
-           // Define graph data
-        const data = [{ x: time,  y: driver, text: time.map(String), textposition: 'auto', type:"bar", orientation:"h", 
-                        marker: { color: 'rgb(207,244,252)', opacity: 0.95, line: { color: 'rgb(0,128,128)',width: 1.5}
-                    }}];
-
-        // Define graph layout. Excluded a y-axis title as fruit names are self-explanatory
-        const layout = {  
-            xaxis: {range: [0, 500.00], title: "Overall Competition Time (Seconds)"}, 
-            yaxis: {title: "Drivers"},
-            title: "Bar Graph: Top 5 Overall Competition Drivers by Time",
-            margin: {l: 100}
-            
-        };
-
-        // Display using Plotly
-        Plotly.newPlot("myHBarPlot", data, layout);
-
-    </script>
-    
-</body>
+   <!-- access Plotly content delivery network (CDN) charting library -->
+   <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+   <body>
+      <h2 class="text-center container-fluid">Top 5 Drivers Overall Competition Time</h2>
+      <div class="row justify-content-center">
+      <div id="myHBarPlot" style="width:100%; max-width:50%;"></div>
+      <script>      
+         var time = [];
+         var driver = [];
+         
+        //  Add items to local variable from drivers dict
+         {% for driver_id, driver_item in top_driver_list.items() %}
+             driver.push ("{{ driver_item['full_name'] }}");
+             time.push(parseFloat({{ driver_item['overall_result'] }}).toFixed(2));
+         {% endfor %}
+         
+            // Define graph data
+         const data = [{ x: time,  y: driver, text: time.map(String), textposition: 'auto', type:"bar", orientation:"h", 
+                         marker: { color: 'rgb(207,244,252)', opacity: 0.95, line: { color: 'rgb(0,128,128)',width: 1.5}
+                     }}];
+         
+         // Define graph layout
+         const layout = {  
+             xaxis: {range: [0, 500.00], title: "Overall Competition Time (Seconds)"}, 
+             yaxis: {title: "Drivers"},
+             title: "Bar Graph: Top 5 Overall Competition Drivers by Time",
+             margin: {l: 100}
+             
+         };
+         
+         // Display using Plotly
+         Plotly.newPlot("myHBarPlot", data, layout);
+         
+      </script>
+   </body>
 </html>
 {% endblock %}

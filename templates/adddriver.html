@@ -1,51 +1,55 @@
 {% extends "baseadmin.html" %}
 {% block content %}
 <body>
-    
-    <div class="d-flex justify-content-center" style="width:100%;">       
-        <div class="mx-auto" style="width:30%;">        
-            
-            {% if show_sucess_modal %}
-                
-            <div class="alert alert-success" role="alert">
-                <strong>Driver added!</strong> You can leave this page or add another driver.
+   <div class="d-flex justify-content-center" style="width:100%;">
+      <div class="mx-auto" style="width:30%;">
+         <!-- Sucess modal -->
+         {% if show_sucess_modal %}
+         <div class="alert alert-success" role="alert">
+            <strong>Driver added!</strong> You can leave this page or add another driver.
+         </div>
+         {% endif %}
+
+         <!-- New driver details form -->
+         <form class="row" action="{{url_for('adminAddDrivers')}}" method="post">
+            <div class="justify-content-center">
+               <label for="title">
+                  <h5 class = "lead">New Drivers</h5>
+                  <h6>Add a driver and assign them a car here,
+                     if new driver is a junior kindly ensure that the driver is assigned a caregiver when prompted.
+                  </h6>
+               </label>
+               <br><br>
+               <h6>Enter Driver Details:</h6>
+               <div class="form-floating">
+                  <input class="form-control" type="text" id="first_name" name="first_name" placeholder="First Name" required>
+                  <label for="first_name"> First name: </label><br>
+               </div>
+               <div class="form-floating">
+                  <input class="form-control" type="text" id="surname" name="surname" placeholder="Surname" required>
+                  <label for="first_name"> Surname: </label><br>
+               </div>
+               <!-- Select car dropdown list -->
+               <div class="form-floating">
+                  <select  class="form-select"  name="car_id" id="car_id" required >
+                     <option value="" selected disabled hidden >Select a driver car:</option>
+                     {% for car_id, item in car_list.items() %}
+                     <option value="{{ car_id }}">ID: {{ car_id }} - {{ item['model'] }} </option>
+                     {% endfor %}
+                  </select>
+               </div>
+               <br>
+               <!-- Date of birth datepicker -->
+               <div class="form-group">
+                  <label for="inputDate" class="form-label">Driver date of birth:</label>
+                  <input type="date" id="DOB" class="form-control" name="DOB" onkeydown="return false"  onfocus="this.showPicker?.()"/>
+               </div>
+               <br>
             </div>
-            {% endif %}
-        <form class="row" action="{{url_for('adminadddrivers')}}" method="post">                     
-            <div class="justify-content-center">    
-            
-                    <label for="title"><h6>New Drivers</h6>Add a driver and assign them a car here,
-                        if new driver is a junior kindly ensure that the driver is assigned a caregiver when prompted.
-                        </label><br><br>
-                        <h6>Enter Driver Details:</h6>            
-                    <div class="form-floating">
-                        <input class="form-control" type="text" id="first_name" name="first_name" placeholder="First Name" required>
-                        <label for="first_name"> First name: </label><br>
-                    </div>
-                    <div class="form-floating">
-                        <input class="form-control" type="text" id="surname" name="surname" placeholder="Surname" required>
-                        <label for="first_name"> Surname: </label><br>
-                    </div>
-                    <div class="form-floating">                        
-                        <select  class="form-select"  name="car_id" id="car_id" required >
-                            <option value="" selected disabled hidden >Select a driver car:</option>
-                            {% for car_id, item in car_list.items() %}
-                                <option value="{{ car_id }}">ID: {{ car_id }} - {{ item['model'] }} </option>
-                            {% endfor %}
-                        </select>                
-                    </div> <br>
-                        <div class="form-group">
-                            <label for="inputDate" class="form-label">Driver date of birth:</label>
-                            <input type="date" id="DOB" class="form-control" name="DOB" onkeydown="return false"  onfocus="this.showPicker?.()"/>
-                        </div>
-                    <br>
-                   
-
-                </div>
-                <input class="btn btn-primary" type="submit" value="Submit">
-            </div> 
-
-        </form>      
-    </div>
+            <!-- Submit -->
+            <input class="btn btn-primary" type="submit" value="Submit">
+      </div>
+      </form>      
+   </div>
 </body>
 {% endblock %}
