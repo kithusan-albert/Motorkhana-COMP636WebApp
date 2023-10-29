@@ -17,17 +17,18 @@ This route is used to show driver's run from the `/listdrivers` route. in the pr
 
 In the route, the function completes SQL query for the driver and returns run details without run total. i.e not taking into account of their penalties. 
 
-In this route a helper function `calculateRunTotal` is used to return list with Run Total added for each run. The `updatedRunList` variable is passed to the template and iterated through to display the drivers runs. 
+In this route a helper function `calculateRunTotal` is used to return list with Run Total added for each run. 
 
-The `calculateRunTotal` function calculated the total run time for each run in the provided `runsList`, taking into account any penalties. The function iterates through each run for give list and calculates the time, cone penalty, and wrong-direction penalty values. Ensuring proper error handling, such as checking the time, cone penalty, or wrong-direction penalty values are `None`. If any of these values are missing, the function assigns a default value of 0.
+The `calculateRunTotal` function calculated the total run time for each run in the provided `runsList`, taking into account any penalties. The function iterates through each run for given list and calculates total time. Taking into consideration of cone penalty, and wrong-direction penalty values. Ensuring proper error handling, such as checking the time, cone penalty, or wrong-direction penalty values are `None`. If any of these values are missing, the function assigns a default value of 0.
 
-Cone penalties, wrong-direction penalties and wrong direction penalties are calculated and taken into account for the `total runtime`. the function adds the original run data along with the newly calculated total run time to a new list called `updated_run_list`. 
+The function adds the original run data along with the newly calculated total run time to a new list called `updated_run_list`. The `updatedRunList` variable is passed to the template and iterated through to display the drivers runs. 
 
 **List Course & List Runs**
 
-The `/listcourses`display all courses and associated map. The template `courselist.html` iterate through the `course_list` and displays table with the respective course name and an image with `img src`html tag.
+The `/listcourses` displays all courses and associated map image. The template `courselist.html` iterate through the `course_list` and displays table with the respective course name and an image with `img src`html tag. In the route, the function completes SQL query for all data from Course database. The values are then used to display details and image. The data field `image` contains filename.gif as text format for the corresponding course. Using this name I used `img src` html tag with \staic\filename.gif as source location. 
 
-The `/listruns`display a list of runs for a specified driver ID. The template `runlist.html` iterate through the `updatedRunList`. It also fetches a list of distinct drivers `driverList` for populating the driver dropdown list.
+
+The `/listruns` display a list of runs for a specified driver ID. The template `runlist.html` iterate through the `updatedRunList`. It also fetches a list of distinct drivers `driverList` for populating the driver dropdown list.
 The route function uses helper function  `calculateRunTotal` to get the run totals for the retrieved runs.
 
 **List Results**
