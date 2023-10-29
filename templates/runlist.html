@@ -4,6 +4,7 @@
 <div class="text-center container-fluid">
    <form id="borrow_form" name="borrow_form" action="/listruns" method="post">
       <div class="col-sm-4 text-center container-fluid">
+         <!-- Driver Dropdown  -->
          <div class="input-group">
             <select class="form-control" name="driver" id="driver" onchange="this.form.submit()">
                <option value="" selected disabled hidden >Select a driver from here</option>
@@ -21,7 +22,7 @@
       <caption class="text-center container-fluid">Current competition courses run details</caption>
       <thead class="table-dark">
          <tr>
-            <!-- Display runlist for drivers -->
+            <!-- Table title -->
             {% for driver_item in updated_run_list %}
             {% if (driver_item[0] == driver_id or driver_item[0]|string == driver_id) and loop.first %}
             <th class="table-info lead " colspan="1">Driver ID: <b>{{driver_item[0]}}</b></th>

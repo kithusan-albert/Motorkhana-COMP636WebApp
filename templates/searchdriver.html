@@ -3,17 +3,17 @@
 <body>
    <div class="d-flex justify-content-center" style="width:100%;">
       <div class="mx-auto" style="width:50%;">
-         <!-- Selected Run details -->
+         <!-- Title -->
          <form class="row" action="{{url_for('adminDriverSearch')}}" method="post">
             <label for="title">
-               <h5 class="lead">Search Drivers:</h5>
-               <p> Search for drivers by their firsname, lastname or both.</p>
+               <h4>Driver Search:</h4>
+               <p> Search for drivers by their firstname and lastname. Start typing to view suggestions.</p>
             </label>
             <!-- Driver searchbar -->
             <div class="row pt-2">
                <div class="col">
                   <div class="input-group">
-                     <input type="search" class="form-control rounded input-lg" list="datalistOptions" id="driver_name"  name="driver_name"   placeholder="Search by name" aria-label="Search" aria-describedby="search-addon" />
+                     <input type="search" class="form-control rounded form-control-lg" list="datalistOptions" id="driver_name"  name="driver_name"   placeholder="Search" aria-label="Search" aria-describedby="search-addon" />
                      <!-- Driver suggestions and auto complete -->
                      <datalist id="datalistOptions">
                         {% for item in driver_list %}
@@ -27,11 +27,12 @@
       </div>
       </form>
    </div>
+   <!-- if there is element in search_list, show table of matching drivers -->
    {% if show_drivers %}
    <div class="row justify-content-center pt-5">
       <table style="width:50%" class="table table-bordered table-striped table-responsive caption-top">
          <thead class="table-dark">
-            <!-- if there is element in search_list, show table of matching drivers -->
+               <!-- Hidden table of drivers  -->
             {% if search_list %}
             <tr>
                <th scope="col">Driver ID</th>

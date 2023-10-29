@@ -14,7 +14,7 @@
          <form class="row" action="{{url_for('adminEditRuns')}}" method="post">
             {% for run_item in edit_run_list %}
             <label for="title">
-               <h5 class="lead">Selected Run Details:</h5>
+               <h4>Selected Run Details:</h4>
                <b>ID:</b> {{run_item[0]}}  <br>
                <b>Name:</b> {{run_item[1]}} {{run_item[2]}}  <br>
                <b>Run ID:</b> {{run_item[3]}} <br>

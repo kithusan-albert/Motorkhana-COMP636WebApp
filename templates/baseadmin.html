@@ -3,13 +3,15 @@
    <head>
       <meta charset="utf-8" />
       <title>{% block title %}{% endblock %}</title>
+      <!-- Favicon as emoji from openmoji (Creative Commons Share copyright) -->
+      <link rel="shortcut icon" href="https://openmoji.org/data/color/svg/1F3C1.svg"> 
       <!-- Bootstrap CSS link -->
       <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
       
       <!-- Title Jumbotron -->
       <div class="p-3 text-center bg-light">
          <h1 class="display-3 mb-3"><a class="nav-item nav-link navbar-brand" href="{{ url_for('home') }}">Bankside Rakaia Motorkhana Mavens</a></h1>
-         <h4 class="mb-0"><u>Administrator Panel</u></h4>
+         <h4 class="mb-0 text-info"><u>Administrator Panel</u></h4>
       </div>
       <!-- Title Jumbotron -->
    </head>
@@ -26,7 +28,7 @@
                   <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('adminDriverSearch') }}">Driver Search</a>
                   <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('adminEditRunOptions') }}">Edit Runs</a>
                   <a class="nav-item nav-link navbar-brand link-primary" href="{{ url_for('adminAddDrivers') }}">Add Drivers</a>
-                  <ul><a class="nav-item nav-link navbar-brand m*-auto link-warning" href="{{ url_for('listDrivers') }}"><u>Exit Admin</u></a></ul>
+                  <ul><a class="nav-item nav-link navbar-brand m*-auto link-secondary" href="{{ url_for('listDrivers') }}"><u>Exit</u></a></ul>
                </div>
             </div>
          </div>

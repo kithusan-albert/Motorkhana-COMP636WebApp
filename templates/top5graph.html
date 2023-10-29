@@ -9,13 +9,13 @@
       <div class="row justify-content-center">
       <div id="myHBarPlot" style="width:100%; max-width:50%;"></div>
       <script>      
-         var time = [];
-         var driver = [];
+         var time = []; // Time data list
+         var driver = []; // Drive data list
          
-        //  Add items to local variable from drivers dict
+         // Add items to local variables from the drivers dictionary
          {% for driver_id, driver_item in top_driver_list.items() %}
              driver.push ("{{ driver_item['full_name'] }}");
-             time.push(parseFloat({{ driver_item['overall_result'] }}).toFixed(2));
+             time.push(parseFloat({{ driver_item['overall_result'] }}).toFixed(2)); // Set value to 2 decimal places
          {% endfor %}
          
             // Define graph data

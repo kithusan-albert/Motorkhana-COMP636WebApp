@@ -1,0 +1,33 @@
+{% extends "baseadmin.html" %}
+{% block content %}
+<!-- Drivers list table-->
+<h4 class="text-center container-fluid">Junior Drivers</h4>
+<div class="row justify-content-center">
+   <table style="width:50%" class="table table-bordered table-striped table-responsive caption-top">
+      <caption class="text-center container-fluid">Junior drivers sorted by age, then by last name</caption>
+      <thead class="table-dark">
+         <tr>
+            <th scope="col">Driver ID</th>
+            <th scope="col">First Name</th>
+            <th scope="col">Surname</th>
+            <th scope="col">Age</th>
+            <th scope="col">Date of Birth</th>
+            <th scope="col">Caregiver Name</th>
+         </tr>
+      </thead>
+
+    <!-- display a list of junior drivers -->
+   {% for driver_id, driver_item in sorted_junior_driver_dict %}
+   <tr>
+      <td>{{ driver_id }}</a></td>
+      <td>{{ driver_item['first_name'] }}</td>
+      <td>{{ driver_item['last_name'] }}</td>
+      <td>{{ driver_item['age'] }}</td>
+      <td>{% if driver_item['dob'] is none %}N/A{% else %}{{ driver_item['dob'] }}{% endif %}</td>
+      <td>{% if driver_item['caregiver_name'] is none %}N/A{% else %}{{ driver_item['caregiver_name'] }}{% endif %}</td>
+      <!-- <td>{{ driver_item['caregiver_name']}}</td> -->
+      
+   {% endfor %}
+   </table>
+</div>
+{% endblock %}
