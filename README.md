@@ -25,11 +25,10 @@ The function adds the original run data along with the newly calculated total ru
 
 **List Course & List Runs**
 
-The `/listcourses` displays all courses and associated map image. The template `courselist.html` iterate through the `course_list` and displays table with the respective course name and an image with `img src`html tag. In the route, the function completes SQL query for all data from Course database. The values are then used to display details and image. The data field `image` contains filename.gif as text format for the corresponding course. Using this name I used `img src` html tag with \staic\filename.gif as source location. 
+The `/listcourses` displays all courses and associated map image. The template `courselist.html` iterate through the `course_list` and displays table with the respective course name and an image with `img src`html tag. In the route, the function completes SQL query for all data from Course database. The values are then used to display details and image. The data field `image` contains filename.gif as text format for the corresponding course. Using this name I used `img src` html tag with \static\filename.gif as file location url. 
 
-
-The `/listruns` display a list of runs for a specified driver ID. The template `runlist.html` iterate through the `updatedRunList`. It also fetches a list of distinct drivers `driverList` for populating the driver dropdown list.
-The route function uses helper function  `calculateRunTotal` to get the run totals for the retrieved runs.
+The `/listruns` display a list of runs for a specified Driver ID. The route function uses helper function `calculateRunTotal` with SQL query data to get the run totals for the Driver ID. The template `runlist.html` iterate through the `updatedRunList` created by `calculateRunTotal` 
+I aslo fetches a list of distinct drivers with SQL called `driverList`, used for populating the driver dropdown list.
 
 **List Results**
 
