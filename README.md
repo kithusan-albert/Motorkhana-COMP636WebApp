@@ -4,12 +4,14 @@
 ## Outline structure of app (routes & functions)
 
 **List Drivers**
+
 The `/listdrivers` route displays overview of all drivers to the `driverlist.html`. To show relevant driver details including assigned caregiver, and car information such as model and drive class. The query required inner join between the `driver` and `car` tables.
 
 The route pass `driverList` into html page which is an extension of the base.html. 
 In the template I loop through the `driver_list` to populate the table with driver details. It also includes conditions to highlight junior drivers (aged 12 to 25) in yellow.
 
 **Driver Runs** 
+
 This route is used to show driver's run from the `/listdrivers` route. User has option to click names of drivers in the previous route, which passes `driver_id` into this route.
 
 SQL query returns driver run details without run total, i.e not taking into account of their penalties. In this route a helper function `calculateRunTotal` is used to return list with Run Total added for each run. The `updatedRunList` variable is passed and irritate through to display the drivers runs. 
@@ -19,6 +21,7 @@ The `calculateRunTotal` function calculated the total run time for each run in t
 Cone penalties, wrong-direction penalties and wrong direction penalties are calculated and taken into account for the `total runtime`. the function adds the original run data along with the newly calculated total run time to a new list called `updated_run_list`. 
 
 **List Course & List Runs**
+
 The `/listcourses`display all courses and associated map. The template `courselist.html` iterate through the `course_list` and displays table with the respective course name and an image with `img src`html tag.
 
 The `/listruns`display a list of runs for a specified driver ID. The template `runlist.html` iterate through the `updatedRunList`. It also fetches a list of distinct drivers `driverList` for populating the driver dropdown list.
@@ -33,6 +36,7 @@ Finally, the  `calculateResultData` helper function, which calculates the overal
 The function passes the `sortedDriverCompetitionData`to the template to display the list of driver competition results, including the overall competition time and assigned prize value.
 
 **Graph**
+
 The `/graph` route display a graph showcasing the top five drivers and their respective competition time. This route essentially uses the same helper functions mentioned above to receive `sortedDriverCompetitionData`.
 
 `sortedDriverCompetitionData` contains complete data of driver competition data and sorted by lowest competition time. 
@@ -42,9 +46,11 @@ The function then initializes a new dictionary, `topDriverList`, and populates i
 Finally, `topDriverList` is pass to the template where the dictionary is iterated through and set up the necessary array values of driver names and competition times. A bar graph displaying the top 5 drivers based on their overall competition time is rendered using Plotly charting library and custom layout is defined for better visibility of graph.
 
 ## Admin Features Routes
+
 I created new base template `baseadmin.html` which has all the admin options in the navigation, the admin panel is accessible via one link on the public view. I thought about adding the public view into admin navigation, as they should have access to all views, but it took the same number of clicks to access the routes. 
 
 **Edit Runs**
+
 The `/admin/editrunoptions` route is used to display a list of runs for drivers or a course. The result is a table with runs of user selection that has an edit option which allow the editing of the run. Upon receiving a POST request, it create SQL query of the run lists for the selected driver or the selected course and renders a table of runs.
 
 In the editoption.html the loop that iterates over driver data, I added additional option `Edit`, which is a submit button with hidden input fields with the run data, such as `driver_id`,`run_number`,`course_id`. 
@@ -61,6 +67,7 @@ When user submits their update, via `if method is POST` , it updates the databas
 I could have added another function to do the editing in the `/admin/editrunoptions` route but this would've made the route very cluttered and difficult to manage the code. I made the decision to create a new route `/admin/editrunoptions/edit`which only handles the editing part.
 
 **Add Driver** 
+
 The `/admin/adddrivers` route is used to add new drivers. User is asked for new driver details such as name, car and date of birth.
 
 Firstly, check the method of the request is POST and retrieves data from the form on the `adddrivers.html` page. Using the retrieve data, calculate the age using the provided date of birth with `calculateAge` helper function. 
@@ -75,12 +82,16 @@ The routes use also use other helper functions such as `getCar`, `getCaregiver`,
 The date picker was made to be selected via the date picker (no keyboard entries) as users can type random years that can crash the app. Couldn't find a solution on time for this issue.
 
 **Driver Search**
+
 The `/admin/driversearch` route is used to search drivers by first name, surname, or partial text. On html page load the  `showDrivers` value is set to False. Which hides the table view of driver as no driver has been returned by function. 
 
 The route passes list of drivers to provide suggestions for the search bar's autocompletion feature. Which is done with bootstrap Data List on search inputs.  I implement this and hyperlink to `/driverruns`route to view all drivers runs. 
 This gives a better user experience by enabling the autocompletion feature within the search bar and a good use case after finding a driver.
 
 The route receives a POST request, the function obtains the input from the search bar and splits the input text to extract the first name and surname. If only one name is provided, it assigns both the first name and surname the same value. Then a SQL query to retrieve the relevant drivers, I set the `showDrivers` to True to display the search results table.
+
+**App Structure Diagram**
+[![Alt text](relative%20path/to/img.jpg?raw=true "Title")](https://github.com/kithusan-albert/Motorkhana-COMP636WebApp/assets/139725319/336d377f-8b7e-4960-9244-d53f3310d000)
 
 ## Assumption and Design Decision:
 
