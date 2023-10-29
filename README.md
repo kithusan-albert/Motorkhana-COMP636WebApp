@@ -5,9 +5,9 @@
 
 **List Drivers**
 
-The `/listdrivers` route displays overview of all drivers, and pass relevant driver detials to the `driverlist.html` template. To show relevant driver details including assigned caregiver, and car information such as model and drive class. The query required inner join between the `driver` and `car` tables.
-
-The route pass `driverList` into html page which is an extension of the base.html. 
+The `/listdrivers` route displays overview of all drivers, and pass relevant driver details to the `driverlist.html` template. 
+To show the relevant driver details including assigned caregiver, and car information such as model and drive class. The query required inner join between the `driver` and `car` tables. 
+The route pass `driverList` into html page which is an extension of the home page `base.html`. 
 In the template I loop through the `driver_list` to populate the table with driver details. It also includes conditions to highlight junior drivers (aged 12 to 25) in yellow.
 
 **Driver Runs** 
