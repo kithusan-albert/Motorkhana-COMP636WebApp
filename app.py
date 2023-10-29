@@ -286,12 +286,11 @@ def adminJuniorList():
             dob_str = dob.strftime('%Y-%m-%d') # Calculate driver age with date of birth
             age = calculateAge(dob_str)
             # Select drivers with an age between 12 and 25
-            if age is not None and 12 >= age <= 25:
+            if 12 <= age <= 25:
                 # Assign junior driver with values into juniorDriverDict
                 juniorDriverDict[driver_id] = {'first_name': first_name, 'last_name': last_name, 'dob': dob_str, 'age': age, 'caregiver_id': caregiver_id}
         # if age exists but not dob, check if driver_id already in juniorDriverDict and add values
-        elif driver_age is not None:
-            if 12 >= driver_age <= 25:  # Check condition based on driver_age
+        elif driver_age is not None and 12 <= age <= 25: # Check condition based on driver_age
                 if driver_id not in juniorDriverDict.keys():
                     # Assign junior driver with values into juniorDriverDict
                     juniorDriverDict[driver_id] = {'first_name': first_name, 'last_name': last_name, 'dob': None, 'age': driver_age, 'caregiver_id': caregiver_id}
