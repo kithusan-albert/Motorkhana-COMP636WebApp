@@ -117,8 +117,11 @@ I was initially curious about this because it appeared to be something that SQL 
 
 **Courses:** I assumed that there would be only 6 courses for the competition.
 
+<<<<<<< HEAD
 **Drivers** I assumed that drivers younger than 11 should not be added via the add driver feature, as they do not meet the criteria for junior drivers. I did not make an exception, given that certain features explicitly highlight junior drivers aged 12 to 25, implying that drivers below and above this range can be classified as regular drivers.
 
+=======
+>>>>>>> c2b41913367ad9b494a7750b77c5bd5af908c5f6
 ## Database questions:
 
  1. What SQL statement creates the car table and defines its three fields/columns?
