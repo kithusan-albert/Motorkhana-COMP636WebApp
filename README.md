@@ -91,7 +91,7 @@ This gives a better user experience by enabling the autocompletion feature withi
 The route receives a POST request, the function obtains the input from the search bar and splits the input text to extract the first name and surname. If only one name is provided, it assigns both the first name and surname the same value. Then a SQL query to retrieve the relevant drivers, I set the `showDrivers` to True to display the search results table.
 
 **App Structure Diagram**
-[![Alt text](relative%20path/to/img.jpg?raw=true "Title")](https://github.com/kithusan-albert/Motorkhana-COMP636WebApp/assets/139725319/336d377f-8b7e-4960-9244-d53f3310d000)
+![myimage-alt-tag]([url-to-image](https://github.com/kithusan-albert/Motorkhana-COMP636WebApp/assets/139725319/336d377f-8b7e-4960-9244-d53f3310d000))
 
 ## Assumption and Design Decision:
 
