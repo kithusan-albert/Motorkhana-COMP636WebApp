@@ -7,14 +7,17 @@
 
 The `/listdrivers` route displays overview of all drivers, and pass relevant driver details to the `driverlist.html` template. 
 To show the relevant driver details including assigned caregiver, and car information such as model and drive class. The query required inner join between the `driver` and `car` tables. 
+
 The route pass `driverList` into html page which is an extension of the home page `base.html`. 
 In the template I loop through the `driver_list` to populate the table with driver details. It also includes conditions to highlight junior drivers (aged 12 to 25) in yellow.
 
 **Driver Runs** 
 
-This route is used to show driver's run from the `/listdrivers` route. User has option to click names of drivers in the previous route, which passes `driver_id` into this route.
+This route is used to show driver's run from the `/listdrivers` route. in the previous route, user has option to click on name of drivers via hyperlink, which passes `driver_id` of clicked driver into this route.
 
-SQL query returns driver run details without run total, i.e not taking into account of their penalties. In this route a helper function `calculateRunTotal` is used to return list with Run Total added for each run. The `updatedRunList` variable is passed and irritate through to display the drivers runs. 
+In the route, the function completes SQL query for the driver and returns run details without run total. i.e not taking into account of their penalties. 
+
+In this route a helper function `calculateRunTotal` is used to return list with Run Total added for each run. The `updatedRunList` variable is passed to the template and iterated through to display the drivers runs. 
 
 The `calculateRunTotal` function calculated the total run time for each run in the provided `runsList`, taking into account any penalties. The function iterates through each run for give list and calculates the time, cone penalty, and wrong-direction penalty values. Ensuring proper error handling, such as checking the time, cone penalty, or wrong-direction penalty values are `None`. If any of these values are missing, the function assigns a default value of 0.
 
