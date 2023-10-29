@@ -1,7 +1,7 @@
 
 # Kithusan Albert - COMP636 Web Application Project
 
-## Outline structure of app (routes & functions)
+## Structure of app (routes & functions)
 
 **List Drivers**
 
