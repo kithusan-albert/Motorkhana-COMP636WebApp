@@ -286,12 +286,12 @@ def adminJuniorList():
             dob_str = dob.strftime('%Y-%m-%d') # Calculate driver age with date of birth
             age = calculateAge(dob_str)
             # Select drivers with an age between 12 and 25
-            if age is not None and 12 <= age <= 25:
+            if age is not None and 12 >= age <= 25:
                 # Assign junior driver with values into juniorDriverDict
                 juniorDriverDict[driver_id] = {'first_name': first_name, 'last_name': last_name, 'dob': dob_str, 'age': age, 'caregiver_id': caregiver_id}
         # if age exists but not dob, check if driver_id already in juniorDriverDict and add values
         elif driver_age is not None:
-            if 12 <= driver_age <= 25:  # Check condition based on driver_age
+            if 12 >= driver_age <= 25:  # Check condition based on driver_age
                 if driver_id not in juniorDriverDict.keys():
                     # Assign junior driver with values into juniorDriverDict
                     juniorDriverDict[driver_id] = {'first_name': first_name, 'last_name': last_name, 'dob': None, 'age': driver_age, 'caregiver_id': caregiver_id}
@@ -499,6 +499,7 @@ def adminAddDrivers():
     age = None
     caregiver = None
     showSucessModal = False
+    showDriverBelowAge = False
     
     if request.method == 'POST': # Check if the request method is POST
         # Get data from form on adddrivers page
@@ -514,7 +515,10 @@ def adminAddDrivers():
         session['newDriverList'] = newDriverList # Pass list as session data for use in adddriveradditional route
         # print(age)
         
-        if age is not None and age <= 16: # if driver age 16 or less , redirect to Add Driver Additional details.
+        if age is not None and age <= 11: # Check if new driver is below 11
+            showDriverBelowAge = True # Set alert to true
+            # Do nothing
+        elif age is not None and (12 >= age <= 16): # if driver age 16 to 12 , redirect to Add Driver Additional details.
             return redirect(url_for('adminAddDriverAdditional'))
         else:
             connection = getCursor() # If driver is not junior then add the entry into database
@@ -525,7 +529,7 @@ def adminAddDrivers():
             addEmptyRuns(driver_id) # Add 12 empty runs for Driver ID
 
             
-    return render_template("adddriver.html", car_list=getCar(), caregiver_list=getCaregiver(), show_sucess_modal = showSucessModal)
+    return render_template("adddriver.html", car_list=getCar(), caregiver_list=getCaregiver(), show_sucess_modal = showSucessModal, driver_below_age = showDriverBelowAge)
 
 @app.route("/admin/adddrivers/additionaldetails", methods=['POST','GET'])
 def adminAddDriverAdditional(): 

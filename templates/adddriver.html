@@ -10,6 +10,13 @@
          </div>
          {% endif %}
 
+         {% if driver_below_age %}
+         <div class="alert alert-danger" role="alert">
+            <strong>Driver below the age of 12!</strong><br>
+            Drivers must be at least 12 years old.
+         </div>
+         {% endif %}
+
          <!-- New driver details form -->
          <form class="row" action="{{url_for('adminAddDrivers')}}" method="post">
             <div class="justify-content-center">
