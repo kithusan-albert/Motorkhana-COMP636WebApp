@@ -153,5 +153,6 @@ Club administrators have higher privileged access, which allows for editing of s
 
 This could lead to loss of trust in the competition and club for driver. If drivers have the possibly to access other drivers' data and make changes. This would be a huge flaw in the app design. By implementing separate login systems for drivers and the club admin, the application can ensure that each user group has access only to the features and data they require, Principle of least privilege should be taken into consideration when dealing with data access.
 
+## The checkered flag is an emoji 🏁, no references
 
 
