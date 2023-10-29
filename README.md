@@ -32,9 +32,9 @@ I aslo fetches a list of distinct drivers with SQL called `driverList`, used for
 
 **List Results**
 
-The `/listresults` route calculates and displays the overall driver competition results. Using SQL queried data, the fetched data is stored in the `resultList` variable. The data is then processed through helper functions `calculateRunTotal` to calculate run total, further processes the data by calling the `driverDataProcess` helper function, which compares course runs and selects the best run for the course for the driver.  
+The `/listresults` route calculates and displays the overall driver competition results. Using SQL queried data, the fetched data is stored in the `resultList` variable. The data is then processed through helper functions `calculateRunTotal` to calculate run total, further processes the data by calling the `driverDataProcess` helper function, which compares course runs, selects the best of the 2 runs of the course for the driver and assigns them to drivers individual course.
 
-Finally, the  `calculateResultData` helper function, which calculates the overall competition results and sort based on lowest overall time, assigns `award` value to top 5 drivers from the sorted list. 
+Finally, the `calculateResultData` helper function, which calculates the overall competition results for all 6 course. Decides any "NQ" drivers and sort drivers based on lowest overall time and "NQ" drivers at the bottom. With the sorted list, I assign `award` value to top 5 drivers from the sorted list, consisting of 1 winner and 4 prizes. This was done by picking the top most 5 entries from the sorted list. 
 
 The function passes the `sortedDriverCompetitionData`to the template to display the list of driver competition results, including the overall competition time and assigned prize value.
 
