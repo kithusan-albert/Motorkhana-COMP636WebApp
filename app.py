@@ -137,7 +137,7 @@ def listDrivers():
 
 @app.route("/driverruns", methods=["GET"])
 def driverRuns():
-    # Shows driver runs 
+    # Shows drivers runs from the link in listdrivers route
     driver_id = request.args.get('driver_id')
 
     # Get run data
@@ -183,7 +183,7 @@ def listRuns():
     
     #Only insert the where clause if this function call came from a form submit (POST) and the book id is not empty
     if request.method == 'POST' and driver is not None:
-        sql2 = "where d.driver_id = %s"
+        sql2 = "WHERE d.driver_id = %s"
         parameters = (driver,)
     else:
         sql2 = ""
@@ -345,6 +345,7 @@ def adminDriverSearch():
 
     return render_template("searchdriver.html",driver_list = driverList, search_list = searchList, show_drivers = showDrivers)
 
+# Helper function for add driver and edit runs route
 def getCar(): 
     # Fetch all available car and details, Output dict with details 
     connection = getCursor()
@@ -511,7 +512,7 @@ def adminAddDrivers():
         # New list with int values and form values
         newDriverList = (driver_id, first_name, surname, date_of_birth, age, caregiver, car_id, dob)
         session['newDriverList'] = newDriverList # Pass list as session data for use in adddriveradditional route
-        print(age)
+        # print(age)
         
         if age is not None and age <= 16: # if driver age 16 or less , redirect to Add Driver Additional details.
             return redirect(url_for('adminAddDriverAdditional'))
