@@ -41,33 +41,35 @@ The function passes the `sortedDriverCompetitionData`to the template to display 
 **Graph**
 
 The `/graph` route display a graph showcasing the top five drivers and their respective competition time. This route essentially uses the same helper functions mentioned above to receive `sortedDriverCompetitionData`.
-
 `sortedDriverCompetitionData` contains complete data of driver competition data and sorted by lowest competition time. 
 
-The function then initializes a new dictionary, `topDriverList`, and populates it with data from the `sortedDriverCompetitionData` for the top five drivers from the sorted list. The new dictionary receives only the driver's name and competition time. 
+The function then initializes a new dictionary, `topDriverList`, and populates it with top most 5 entries from the `sortedDriverCompetitionData`. The new dictionary receives only the driver's name and competition time as values.
 
 Finally, `topDriverList` is pass to the template where the dictionary is iterated through and set up the necessary array values of driver names and competition times. A bar graph displaying the top 5 drivers based on their overall competition time is rendered using Plotly charting library and custom layout is defined for better visibility of graph.
 
 ## Admin Features Routes
 
-I created new base template `baseadmin.html` which has all the admin options in the navigation, the admin panel is accessible via one link on the public view. I thought about adding the public view into admin navigation, as they should have access to all views, but it took the same number of clicks to access the routes. 
+I created new base template `baseadmin.html` which has all the admin options in the navigation, the admin panel is accessible via one link on the public view. I decided to do this as there is a clear separation of navigation for the functions.
+
+I thought about adding all the public view function links into admin navigation, as they should have access to all functions. But if implemented, it would take the same number of clicks as a user to access the routes. A possible implementation could be a drop-down list in the admin view to route to public view access.
 
 **Edit Runs**
 
-The `/admin/editrunoptions` route is used to display a list of runs for drivers or a course. The result is a table with runs of user selection that has an edit option which allow the editing of the run. Upon receiving a POST request, it create SQL query of the run lists for the selected driver or the selected course and renders a table of runs.
+The `/admin/editrunoptions` route is used to display a list of runs for drivers or a course. The result is a table with runs of user selection that has an edit option. the option allow the editing of the run. 
 
-In the editoption.html the loop that iterates over driver data, I added additional option `Edit`, which is a submit button with hidden input fields with the run data, such as `driver_id`,`run_number`,`course_id`. 
-As the user clicks edit, the form submission as GET request, making it easier to handle the data within the `/edit` route. 
-GET data is used to create new SQL query for the run in the nested route, then update the if a POST request is made in the nested route. 
+When user selects a option, the route receives a POST request, it create SQL query for all runs of selected option. Run lists for the selected driver or the selected course is rendered.
 
-The `/admin/editrunoptions/edit` route is for editing the selected run from the `/admin/editrunoptions` page, 
-User can edit time, cone, and wrong-direction values. 
-The function `adminEditRuns` retrieves data from `if method is GET` for `driverId`, `runNum`, and `courseId`.  
-The function then retrieves the run information via SQL query with that retrieve data. Present's a summary page with run details and input fields to update run. 
+In the editoption.html template i iterate Run list from SQL Query, in here i where I added additional option `Edit`, which is a submit button with hidden input fields with the run data, such as `driver_id`,`run_number`,`course_id`. 
 
+As the user clicks edit, the form submission as GET request, making it easier to handle the data within the `/admin/editrunoptions/edit` route. 
+The route receives a GET request. Update the run with new values, when a POST request is made. 
+In the  `/admin/editrunoptions/edit` route, the function `adminEditRuns` retrieves data from `if method is GET` for `driverId`, `runNum`, and `courseId`.  
+The function creates a list by retrieving the run information via an SQL query with a GET request. Presents a summary page with run details and input fields to update the run.
+
+The `/admin/editrunoptions/edit` route is for editing any selected run from the `/admin/editrunoptions` page. User can edit time, cone, and wrong-direction values. 
 When user submits their update, via `if method is POST` , it updates the database with the modified run details and any details left blank with previous values of the run.
 
-I could have added another function to do the editing in the `/admin/editrunoptions` route but this would've made the route very cluttered and difficult to manage the code. I made the decision to create a new route `/admin/editrunoptions/edit`which only handles the editing part.
+I could have added another function to do the editing in the `/admin/editrunoptions` route but this would've made the route very cluttered and difficult to manage the code. I made the decision to create a new route `/admin/editrunoptions/edit`which only handles the editing of selected run.
 
 **Add Driver** 
 
