@@ -75,25 +75,31 @@ I could have added another function to do the editing in the `/admin/editrunopti
 
 The `/admin/adddrivers` route is used to add new drivers. User is asked for new driver details such as name, car and date of birth.
 
-Firstly, check the method of the request is POST and retrieves data from the form on the `adddrivers.html` page. Using the retrieve data, calculate the age using the provided date of birth with `calculateAge` helper function. 
-If no date is entered or the date entered is over 16 then the function proceeds to insert the data into the database and add 12 empty runs with `addEmptyRuns` helper function. 
+Firstly, when a user enters the details and submits, check if the method is POST and retrieve the entered data from the form on the `adddrivers.html` page. Using the retrieve data, calculate the age using the provided date of birth, the helper function `calculateAge` is called to calculate age of new driver. If no date is entered or the date entered is over 16 then the function proceeds to insert the data into the database and add 12 empty runs with `addEmptyRuns` helper function. 
 
-When drivers being added age is under 16 years, the function redirects to `/admin/adddrivers/additionaldetails`. The `adminAddDriverAdditional` function handles additional details for junior drivers and ask user to assign a caregiver (required). This function also retrieves previous data using Session feature.
+When a driver being added is over 12 years old and under 16 years old, the function redirects to `/admin/adddrivers/additionaldetails`. The `adminAddDriverAdditional` function handles additional details for the junior driver and asks the user to assign a caregiver, which is a required field. This route also retrieves previous data entered using client-side sessions in Flask.
 
-The data from `/admin/adddrivers` route form is obtained using `newDriverList = session.get('newDriverList')`, where the required values are assigned, and the request method is checked. I spent some time to exploring various methods of passing data between routes, including attempting to utilize the Flask `{% include route %}` using global variables, hidden input fields, However, these efforts were unsuccessful for me. but ultimately very happy with using Session feature, only downside was the app required a session key, which was hardcoded for the purpose of the assignment `app.secret_key  = 'temp_key'` 
+The data from `/admin/adddrivers` route form is obtained using `newDriverList = session.get('newDriverList')`, where the required values are reassigned, and the request method is checked. I spent some time to exploring various methods of passing data between routes, including attempting to utilize the Flask `{% include route %}` using global variables, hidden input fields, However, these efforts were unsuccessful for me. but ultimately very happy with using Session feature, only downside was the app required a session key, which was hardcoded for the purpose of the assignment `app.secret_key  = 'temp_key'` 
 
-The routes use also use other helper functions such as `getCar`, `getCaregiver`, `calculateAge`, `getNewDriverId` and `addEmptyRuns` to facilitate various functionalities within the route and html dropdown selection.
+The routes use also use other helper functions such as `getCar`, `getCaregiver`, `calculateAge`, `getNewDriverId` and `addEmptyRuns` to facilitate various functionalities within the route and dropdown selections.
 
-The date picker was made to be selected via the date picker (no keyboard entries) as users can type random years that can crash the app. Couldn't find a solution on time for this issue.
+`getCar` return a list of Car Id and Car details
+`getCaregiver` returns a list of Cargiver ID and Full Names
+`calculateAge` returns age for given date of birth
+`getNewDriverId` returns a new Driver ID, incremented of 1 from the last driver ID.
+`addEmptyRuns` adds 2 empty runs for each course for a given Driver ID (12 total empty runs)
+
+The date picker was made to be selected via the visual date picker (no keyboard entries) as users can type random years that would crash the app. Couldn't find a solution on time for this issue. As a workaround, I made the decision to not allow keyboard entries.
 
 **Driver Search**
 
-The `/admin/driversearch` route is used to search drivers by first name, surname, or partial text. On html page load the  `showDrivers` value is set to False. Which hides the table view of driver as no driver has been returned by function. 
+The `/admin/driversearch` route is used to search drivers by first name, surname, or partial text. On html page load the `showDrivers` value is set to False. Which hides the result table as no driver would'be been searched on load or returned by route. 
 
-The route passes list of drivers to provide suggestions for the search bar's autocompletion feature. Which is done with bootstrap Data List on search inputs.  I implement this and hyperlink to `/driverruns`route to view all drivers runs. 
+The route receives a POST request, the function obtains the input from the search bar and splits the input text to extract the first name and surname. If only one name is provided, it assigns both the first name and surname the same value. Then SQL query to retrieves the matching drivers, after this setting the `showDrivers` to True to display the search results table.
+
+The route passes list of drivers to provide suggestions for the search bar's autocompletion feature. Which is done with bootstrap Data List on search inputs. I implement this and hyperlink to `/driverruns`route to view all drivers runs. 
 This gives a better user experience by enabling the autocompletion feature within the search bar and a good use case after finding a driver.
 
-The route receives a POST request, the function obtains the input from the search bar and splits the input text to extract the first name and surname. If only one name is provided, it assigns both the first name and surname the same value. Then a SQL query to retrieve the relevant drivers, I set the `showDrivers` to True to display the search results table.
 
 **App Structure Diagram**
 ![Diagram](https://github.com/kithusan-albert/Motorkhana-COMP636WebApp/assets/139725319/336d377f-8b7e-4960-9244-d53f3310d000)
@@ -106,7 +112,7 @@ The route receives a POST request, the function obtains the input from the searc
 
 **Displaying the RunList:** I utilized the Jinja `loop.first` attribute to filter the drivers' Name, ID, and car details as sub header. I faced challenges in managing the set of values from the `driver_list`.  With the use of the Jinja `loop.first`, I explored to obtain only the first value of the list, making it good alternative approaches for specific values required for driver details header, instead of creating a new list with the route.
 
-**Calculating run time:** While working on '/listruns' I initially attempted to manipulate the data using Jinja to calculate penalty values, but didn't get desired results, leading to a confusion and a dead end. I realized the necessity of using Python in the `app.py` file to calculate the `RunTotal`. Following this I created a function `calculateRunTotal` and passed the `runList` table to calculate the `RunTotal`.
+**Calculating run time:** While working on '/listruns' I initially attempted to manipulate the data using Jinja to calculate penalty values, but didn't get desired results, leading to a confusion and a dead end. I realized the necessity of using Python in the route to calculate the `RunTotal`. Following this I created a helper function `calculateRunTotal` and passed the `runList` table to calculate the `RunTotal`.
 
 **Organising driver run data:** After calculating the `RunTotal` for each run, I created two other functions, First is`driverDataProcess` compare the driver's 2 runs per course and assign the best of the two runs. I utilized a dictionary with the driver ID as the key and the values as course. By iterating through the list with RunTotal values, I assigned the runs total time (with penalty) to the new dictionary based on conditions.
 
@@ -122,11 +128,8 @@ I was initially curious about this because it appeared to be something that SQL 
 
 **Courses:** I assumed that there would be only 6 courses for the competition.
 
-<<<<<<< HEAD
-**Drivers** I assumed that drivers younger than 11 should not be added via the add driver feature, as they do not meet the criteria for junior drivers. I did not make an exception, given that certain features explicitly highlight junior drivers aged 12 to 25, implying that drivers below and above this range can be classified as regular drivers.
+**Drivers** I assumed that drivers younger than 11 should not be added via the add driver feature, as they do not meet the criteria for junior drivers. I did not make an exception, given that certain features explicitly highlight junior drivers aged 12 to 25, implying that drivers below 12 can be classified as regular drivers.
 
-=======
->>>>>>> c2b41913367ad9b494a7750b77c5bd5af908c5f6
 ## Database questions:
 
  1. What SQL statement creates the car table and defines its three fields/columns?
